@@ -1,0 +1,38 @@
+# Case study D: deepfake detection for EU AI Act Art. 50(4)
+
+A platform must label undisclosed deepfakes: AI-generated images that resemble
+real persons, objects, places, entities or events, unless they're evident
+fiction. This case study asks which system can make that call, and how well it
+holds up off the dataset it was trained on.
+
+It has three parts:
+
+| Part | What it is | Status |
+|---|---|---|
+| [01 — Walkthrough](01-walkthrough.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/04-deepfake-detection/01-walkthrough.ipynb) | The proof of concept: off-the-shelf detectors, a VLM, a provenance check and a hybrid, walked through ten hand-picked OpenFake cases, then pointed at any image you give it | done |
+| [02 — Golden set](02-golden-set/) | The data pipeline: real photos from 2025 on, a paired fake of each from generators the detectors haven't seen in this version, and platform copies (re-encoded, resized, screenshotted). Scripts, not a notebook: it runs once, costs money and pauses for human review | real photos collected (100) |
+| 03 — Evaluation | Every system measured on the golden set, split by generator, by Art. 50(4) category, and original vs platform copy | not started |
+
+## Why a golden set
+
+The walkthrough scores its systems on OpenFake's test split, which comes from
+the same generators, real-photo sources and captioning as the detectors'
+training data. That's an upper bound, not what a platform sees. The golden set
+changes three things at once, so each can be measured on its own:
+
+- **newer generator versions:** Grok Imagine 2.0 and GPT Image 2.5, from
+  families the detectors know only in older versions;
+- **new real photos:** Wikimedia Commons photos taken in 2025 or later, not
+  LAION or Pexels;
+- **platform copies:** the same images after the compression and resizing an
+  upload goes through, which also strips C2PA and IPTC metadata.
+
+## Data and licenses
+
+- OpenFake (part 01) is CC BY-NC 4.0: the notebook downloads a few rows for
+  local use and never redistributes them.
+- The real photos (part 02) are CC0, CC BY or CC BY-SA, with author and
+  license per photo in `02-golden-set/manifest.csv`. Only the manifest and
+  scripts are committed; the images are regenerated from it.
+- No deepfakes of real people are generated: people, politicians and private
+  persons are measured only on the "does it show a real person" half.

@@ -351,7 +351,7 @@ rerank; only on-thesis if framed as LLM/embedding recsys, not classical CF).
 
 **D — Deepfake detection for EU AI Act Art. 50(4) (BUILT 2026-10-23;
 SIMPLIFIED 2026-11-02, see the last note below)** as
-`12-case-studies-and-capstone/04-deepfake-image-detection.ipynb` (47 cells).
+`12-case-studies-and-capstone/04-deepfake-detection/01-walkthrough.ipynb` (47 cells).
 Replaced the same-day skeleton. Framed on **Art. 50(4)** (deployer must disclose
 deepfakes), not 50(3) (that's emotion recognition); a violation = generated AND
 depicts a real entity/event (not evident fiction) AND published without
