@@ -10,7 +10,7 @@ It has three parts:
 | Part | What it is | Status |
 |---|---|---|
 | [01 — Walkthrough](01-walkthrough.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/04-deepfake-detection/01-walkthrough.ipynb) | The proof of concept: off-the-shelf detectors, a VLM, a provenance check and a hybrid, walked through ten hand-picked OpenFake cases, then pointed at any image you give it | done |
-| [02 — Golden set](02-golden-set/) | The data pipeline: real photos from 2025 on, a paired fake of each from generators the detectors haven't seen in this version, and platform copies (re-encoded, resized, screenshotted). Scripts, not a notebook: it runs once, costs money and pauses for human review | real photos collected (100) |
+| [02 — Golden set](02-golden-set/) | The data pipeline: real photos from 2025 on; fakes from newer generator versions, made three ways (from a caption, a local edit of the photo, an invented event); platform copies (re-encoded, resized, screenshotted); and quality checks at every step. Scripts, not a notebook: it runs once, costs money and pauses for human review | real photos collected (100); [design](02-golden-set/README.md) written |
 | 03 — Evaluation | Every system measured on the golden set, split by generator, by Art. 50(4) category, and original vs platform copy | not started |
 
 ## Why a golden set
