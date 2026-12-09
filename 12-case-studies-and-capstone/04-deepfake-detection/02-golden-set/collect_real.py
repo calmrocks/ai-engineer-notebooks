@@ -8,12 +8,10 @@ Naming categories tops up only those to PER_CATEGORY photos: every row already i
 is kept, so photos already reviewed stay as they are. Commons pages listed in rejected.txt
 (photos rejected in review, one URL per line) are never picked again. Needs Pillow for the EXIF check.
 """
-import csv, datetime, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, datetime, hashlib, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from PIL import Image
 
-PER_CATEGORY = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-ONLY = sys.argv[2:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "ai-engineer-notebooks-golden-pilot/0.1 (https://github.com/calmrocks/ai-engineer-notebooks)"
@@ -121,6 +119,8 @@ def camera(raw):
 
 
 def main():
+    PER_CATEGORY = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    ONLY = sys.argv[2:]
     path = os.path.join(HERE, "manifest.csv")
     kept = list(csv.DictReader(open(path))) if ONLY and os.path.exists(path) else []
     rows, rejected, artists = [], Counter(), {r["artist"] for r in kept}
@@ -151,7 +151,7 @@ def main():
                 raw = get(f["url"])
                 with open(os.path.join(HERE, f["file"]), "wb") as out:
                     out.write(raw)
-                f["camera"] = camera(raw)
+                f["camera"], f["sha1"] = camera(raw), hashlib.sha1(raw).hexdigest()
                 picked.append(f)
                 n += 1
                 time.sleep(0.5)
@@ -159,7 +159,7 @@ def main():
         rows += picked
         print(f"{cat:11} {have} kept + {len(picked)} new photos, {sum(bool(f['camera']) for f in picked)} with camera EXIF")
     cols = ["file", "category", "source", "real_entity", "fiction", "title", "page", "artist", "license",
-            "taken", "uploaded", "width", "height", "camera"]
+            "taken", "uploaded", "width", "height", "camera", "sha1"]
     with open(path, "w", newline="") as out:
         w = csv.DictWriter(out, cols, extrasaction="ignore", restval="False")
         w.writeheader()

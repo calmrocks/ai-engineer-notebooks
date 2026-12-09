@@ -51,9 +51,10 @@ API requires).
                   logged: model, parameters, prompt, cost, time, refusals
 4. review_fakes   by hand: drop failed, refused, and any fake with an identifiable face;
                   re-label real_entity (the caption said Liberty Bell; the fake may show any bell)
-5. provenance     read every original file: C2PA manifest, IPTC DigitalSourceType, EXIF
-6. platform       the same transforms on every image, real and fake alike:
-                  normalised original / JPEG q70 at 1080 px / screenshot
+5. provenance     read the file a platform would receive: C2PA manifest, IPTC DigitalSourceType, EXIF
+                  (make_platform.py → platform/provenance.csv)
+6. platform       the same transforms on every image, real and fake alike (make_platform.py):
+                  original (q95) / social (q70, 4:2:0) / screenshot on a phone screen, all at long side 1024
 7. manifest       final list: file, pair id, method, generator, transform, labels, SHA-256,
                   plus a dataset card
 ```
@@ -81,7 +82,8 @@ the picture:
 
 | Difference | Real | Fake | Fix |
 |---|---|---|---|
-| resolution | 12–40 MP | 1–2 MP | every evaluation copy resized to the same long sides |
+| resolution | 12–40 MP | 1–2 MP | every evaluation copy resized to long side 1024: the smallest long side of any fake, so nothing is scaled up (fakes scaled up while photos are scaled down would leave a resampling trace) |
+| colour | often Display P3 (iPhones) | sRGB | every copy converted to sRGB |
 | EXIF | camera make and model | none | stripped from every evaluation copy; the original files are kept for the provenance check (D) only |
 | encoding | camera JPEG | PNG or WebP | every evaluation copy re-encoded as JPEG |
 | content | a real scene | drawn from a caption | method A pairs each fake with its photo, so content is roughly matched |
@@ -98,15 +100,17 @@ that matter, and checks on the whole set at the end.
 
 | Step | Check | How |
 |---|---|---|
+| real | photos present and unchanged | SHA-1 per photo in `manifest.csv` |
 | real | near-duplicates (burst shots of one scene) | perceptual hash; keep one of each close pair |
 | real | does the frame show the source? | `check_real`; disagreements go to a human |
-| prompts | no names of people | match against the names in the manifest and the source categories, plus a VLM pass |
-| generate | file opens; not blank or one colour; aspect ratio close to the photo's; not a refusal placeholder | code |
+| prompts | no names of people | match against the people and politicians categories (full name or surname). Not the photographers: "The White House" and "Bryan Berlin" matched landmarks and cities |
+| generate | every expected fake exists; file opens; 0.8–1.7 MP; not one colour; aspect ratio within 3% | code |
+| generate | the raw A and D files carry C2PA and the IPTC AI term | code (C composites carry none, like a real paste-back) |
 | generate | solid black rectangles: the model sometimes returns the masked region painted black (16 of 112 edits with a black mask, 2 of 7 with the photo as mask, 0 of 3 with no mask) | `black_blocks` in `fake/log.csv`, then by eye; redo with `NO_MASK=1` |
-| generate | identifiable faces | face detection; every hit goes to a human, since a generator can draw someone real by accident |
+| generate | identifiable faces | OpenCV face detection (for C, only faces in the edited region); every hit goes to a human, since a generator can draw someone real by accident |
 | generate (A) | is the subject there? | VLM: "is the Liberty Bell in this image?"; the answer sets the fake's `real_entity` |
-| edit (C) | did anything change, and how much? | pixel diff against the photo: the changed area should be small but not zero |
-| platform | were the transforms applied? | size, EXIF empty, JPEG quality |
+| edit (C) | did anything change, and how much? | pixel diff against the photo: 0.3% to 50% of the frame |
+| platform | were the transforms applied? | three versions per image, hashes, size, no EXIF/ICC/XMP/C2PA, JPEG quality read from the quantisation table |
 
 ### 2. By hand
 
@@ -136,8 +140,13 @@ with the reason) and are never picked again.
    means a new version with a changelog.
 
 `qa.py` runs the automatic checks after each step and writes `qa_report.md`
-with a pass or fail per check. A failing check blocks the next step unless
-the report records a reason for overriding it.
+with PASS, FAIL, REVIEW (hits for a person to look at) or SKIP per check. A
+failing check blocks the next step unless `qa_overrides.txt` records a reason
+for overriding that hit.
+
+Provenance found one surprise: a real Nikon photo carries a C2PA manifest
+(signed by Adobe Bridge). C2PA says who signed what, not "AI"; only the IPTC
+`trainedAlgorithmicMedia` term does, and only the A and D raw files have it.
 
 ## Size and cost
 
@@ -203,25 +212,27 @@ manifest.csv         one row per real photo: source, author, license, dates, cat
 rejected.txt         Commons pages rejected in review, never picked again
 prompts.jsonl        steps 1-2 output: per photo, what it shows, caption, edit, edit box
 events.csv           method D prompts, written by hand
-skip.txt             photos or prompts left out of generation, with the reason
+skip.txt             photos or single fakes left out of generation, with the reason
 rejected_fakes.txt   fakes rejected in review, with the reason; `generate.py reject` moves them aside to be redone
-collect_real.py      step 0
+collect_real.py      step 0 (records each photo's SHA-1 in the manifest)
 prompts.py           steps 1-2 (Groq)
 generate.py          step 3 (OpenAI Batch API; `sync` for a few test images at full price)
 make_review.py       click-to-reject review pages: photos, --prompts, --fakes
-fetch_real.py        download the photos in manifest.csv again (planned)
-platform.py          steps 5 and 6                  (planned)
-qa.py                the automatic checks           (planned)
+fetch_real.py        download the photos in manifest.csv again, the revision with the recorded SHA-1
+make_platform.py     steps 5 and 6 (not platform.py: that name hides Python's own platform module)
+qa.py                the automatic checks; needs "opencv-python-headless<5" for faces
+qa_overrides.txt     failing QA hits that were checked and accepted, with the reason
+qa_report.md         the last QA run
 real/<category>/     downloaded photos              (not committed)
 fake/raw/            every API answer, byte for byte (not committed)
 fake/<A|C|D>/        the fakes used for evaluation  (not committed)
 fake/rejected/       fakes rejected in review, kept  (not committed)
 fake/log.csv         per request: tokens, cost, C2PA/IPTC marks, errors (not committed)
 fake/batches/        batch input files and batch ids (not committed)
-platform/            evaluation copies              (not committed)
+platform/            evaluation copies, index.csv, provenance.csv (not committed)
 ```
 
 Only the manifest and scripts are committed. The photos are fetched again by
-title from the manifest (`fetch_real.py`, planned). Re-running
+title from the manifest (`fetch_real.py`). Re-running
 `collect_real.py` from scratch would pick different, newer photos, since it
 takes the newest uploads.

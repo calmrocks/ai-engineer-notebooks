@@ -20,7 +20,7 @@ Three methods (see README):
 
 Every API answer is saved byte for byte in fake/raw/ (for the provenance check), the image used for
 evaluation in fake/<method>/, and one row per request in fake/log.csv: tokens, cost, C2PA and IPTC marks,
-or the error. build only asks for fakes that aren't in fake/<method>/ yet. Photos listed in skip.txt (one file per line, then the reason) are left out.
+or the error. build only asks for fakes that aren't in fake/<method>/ yet. Photos or fake ids listed in skip.txt are left out.
 Needs OPENAI_API_KEY in the environment, .env.local or .env, and Pillow + numpy.
 """
 import base64, csv, io, json, math, os, sys, time, urllib.error, urllib.request, uuid
@@ -67,16 +67,30 @@ def edit_inputs(p):
     return photo, mask
 
 
-def requests_to_make(limit=None):
-    """(custom_id, endpoint, body) for every fake, from the reviewed prompts."""
-    skip = {l.split()[0] for l in open(os.path.join(HERE, "skip.txt")) if l.strip() and not l.startswith("#")} \
-        if os.path.exists(os.path.join(HERE, "skip.txt")) else set()
+def selected(limit=None):
+    """The reviewed prompts and events to make fakes from, and the skipped ids. skip.txt lists photos (both their
+    fakes are left out) or single fake ids, one per line, then the reason."""
+    path = os.path.join(HERE, "skip.txt")
+    skip = {l.split()[0] for l in open(path) if l.strip() and not l.startswith("#")} if os.path.exists(path) else set()
     prompts = [json.loads(l) for l in open(os.path.join(HERE, "prompts.jsonl"))]
     prompts = [p for p in prompts if p["category"] not in NO_FAKES and p["file"] not in skip
                and p.get("caption") and p.get("edit") and len(p.get("edit_box") or []) == 4]
     events = list(csv.DictReader(open(os.path.join(HERE, "events.csv"))))
     if limit:
         prompts, events = prompts[:limit], events[:limit]
+    return prompts, events, skip
+
+
+def expected_ids():
+    """Every fake the set should have."""
+    prompts, events, skip = selected()
+    ids = [f"{m}-{p['file'][5:-4].replace('/', '-')}" for p in prompts for m in "AC"] + [f"D-{e['id']}" for e in events]
+    return [i for i in ids if i not in skip]
+
+
+def requests_to_make(limit=None):
+    """(custom_id, endpoint, body) for every fake, from the reviewed prompts."""
+    prompts, events, skip = selected(limit)
     out = []
     for p in prompts:
         name = p["file"][5:-4].replace("/", "-")                     # real/places/008.jpg -> places-008
@@ -90,7 +104,7 @@ def requests_to_make(limit=None):
     for e in events:
         out.append((f"D-{e['id']}", "/v1/images/generations",
                     {"model": MODEL, "quality": QUALITY, "n": 1, "size": e["size"], "prompt": e["prompt"]}))
-    return out
+    return [r for r in out if r[0] not in skip]
 
 
 def call(method, path, body=None, raw=None, ctype="application/json"):

@@ -1,0 +1,2 @@
+# CHECK ID reason: a failing hit that was looked at and is fine
+generate.black_blocks A-entities-001 a dark arena, not a painted block: checked by eye in round 2 review

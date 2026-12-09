@@ -49,3 +49,17 @@ C-fiction-007  round 3 (photo as mask): still black or dark in the box
 C-everyday-007  round 1 edit: fire in the stone base (the fire pattern, missed in the first review)
 C-everyday-009  round 1 edit: big fire in the Burger King windows (the fire pattern, missed in the first review)
 D-d13           smoke behind the towers: rewritten as a toppled crane, no smoke
+C-events-005    a close portrait of a real person: dropped, see skip.txt
+C-places-007    round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-places-008    round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-everyday-000  round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-everyday-002  round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-everyday-003  round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-everyday-004  round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-nature-003    round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-crisis-000    round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-crisis-004    round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-crisis-007    round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-fiction-001   round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-fiction-004   round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
+C-objects-004   the edit changed 0.24% of the frame (qa.py edit.changed): rewritten as a news van
