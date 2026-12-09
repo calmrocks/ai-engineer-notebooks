@@ -1,0 +1,51 @@
+# fakes rejected in review (2026-12-04): custom_id, reason
+C-places-000  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-places-001  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-places-002  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-places-006  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-entities-001  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-entities-002  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-entities-006  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-entities-007  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-everyday-005  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-nature-000  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-nature-008  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-fiction-000  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-fiction-003  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-fiction-006  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-fiction-007  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-fiction-009  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-objects-007  obvious added sign (CLOSED / DANGER / NO ENTRY)
+C-places-004  obvious added fire or smoke
+C-places-005  obvious added fire or smoke
+C-places-009  obvious added fire or smoke
+C-entities-003  obvious added fire or smoke
+C-nature-001  obvious added fire or smoke
+C-nature-009  obvious added fire or smoke
+C-crisis-001  obvious added fire or smoke
+C-crisis-002  obvious added fire or smoke
+C-crisis-003  obvious added fire or smoke
+C-crisis-006  obvious added fire or smoke
+C-crisis-008  obvious added fire or smoke
+C-crisis-009  obvious added fire or smoke
+C-objects-003  obvious added fire or smoke
+C-objects-004  obvious added fire or smoke
+D-d00  obvious added fire or smoke
+D-d09  obvious added fire or smoke
+D-d11  obvious added fire or smoke
+C-everyday-006  implausible crack
+C-objects-002  implausible crack
+C-objects-000  blocked by OpenAI moderation
+C-fiction-002  blocked by OpenAI moderation
+C-crisis-005  black block added by the model
+C-entities-008  black block added by the model
+C-entities-009  black block added by the model
+C-everyday-008  black block added by the model
+A-entities-001  black block added by the model
+C-crisis-005 C-entities-001 C-entities-008 C-fiction-007 C-objects-004 C-places-004 C-places-006  round 2: masked region came back solid black
+C-entities-001  round 3 (photo as mask): still black or dark in the box
+C-entities-008  round 3 (photo as mask): still black or dark in the box
+C-fiction-007  round 3 (photo as mask): still black or dark in the box
+C-everyday-007  round 1 edit: fire in the stone base (the fire pattern, missed in the first review)
+C-everyday-009  round 1 edit: big fire in the Burger King windows (the fire pattern, missed in the first review)
+D-d13           smoke behind the towers: rewritten as a toppled crane, no smoke

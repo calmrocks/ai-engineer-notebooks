@@ -20,8 +20,8 @@ the same generators, real-photo sources and captioning as the detectors'
 training data. That's an upper bound, not what a platform sees. The golden set
 changes three things at once, so each can be measured on its own:
 
-- **newer generator versions:** Grok Imagine 2.0 and GPT Image 2.5, from
-  families the detectors know only in older versions;
+- **a newer generator version:** GPT Image 2.5, from a family the
+  detectors know only in older versions (gpt-image-1, 1.5 and 2);
 - **new real photos:** Wikimedia Commons photos taken in 2025 or later, not
   LAION or Pexels;
 - **platform copies:** the same images after the compression and resizing an

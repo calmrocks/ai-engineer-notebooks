@@ -24,24 +24,28 @@ made), `real_entity` and `fiction` (checked by hand).
 |---|---|---|---|
 | **A. Caption to image** | real photo → VLM caption → a generator draws a new image at the same aspect ratio | a fully generated image | yes: the baseline |
 | **B. Redraw from the photo** | the real photo itself goes to the generator, which redraws it | same content, only the generator's fingerprint differs | optional: mostly overlaps with A |
-| **C. Local edit** | most of the real photo is kept, one thing changes: smoke on a landmark, a flag in a crowd, new text on a sign | "99% real", the hardest and most common real-world fake | yes |
+| **C. Local edit** | most of the real photo is kept, one thing changes: smoke on a landmark, a flag in a crowd, new text on a sign. The model redraws the whole frame and doesn't keep to the mask (in the first test most of the smoke fell outside it), so the output is compared with the photo and only the regions that clearly changed, plus the box, are pasted back: every other pixel stays real (two thirds of the frame in that test) | "99% real", the hardest and most common real-world fake | yes |
 | **D. Invented event** | no paired photo: an event that didn't happen, e.g. "Sydney Opera House on fire" | a real entity in a fake event: exactly what Art. 50(4) is about | yes, prompts written and reviewed by hand |
 | **E. Fakes in the wild** | images debunked by fact-checkers (AFP, Snopes) | the distribution a platform actually sees | no: copyright, and labels aren't always certain |
 
-**Generators:** Grok Imagine 2.0 (xAI) and GPT Image 2.5 (OpenAI), each its
-own group. Neither has to be unseen: OpenFake has older versions of both
-families (Aurora and grok-2-image; gpt-image-1, 1.5 and 2), so these measure
-whether a detector still recognises a family after a version change.
+**Generator:** OpenAI's GPT Image 2.5, pinned to the snapshot
+`gpt-image-2.5-sunburst-2026-09-08`, at medium quality, through the Batch
+API (half price, results within 24 hours). It doesn't have to be unseen:
+OpenFake has the older gpt-image-1, 1.5 and 2, so it measures whether a
+detector still recognises a family after a version change. Every fake is
+about 1 MP at its photo's aspect ratio (both sides divisible by 16, as the
+API requires).
 
 ## Pipeline
 
 ```
 0. collect_real   Commons photos, filtered, reviewed by hand              done: 100 photos
-1. check_real     VLM: does the frame show what the source says?       → flags for human review
-2. prompts        A: VLM caption, no names of people
-                  C: VLM edit instruction ("add black smoke above the tower")
-                  D: event prompts from per-category templates
-                  → pause: prompts reviewed by hand
+1+2. prompts      one VLM call per photo (prompts.py):
+                  does the frame show what the source says?          → flags for human review
+                  A: a caption, no names of people
+                  C: an edit instruction ("add black smoke above the tower") and a box for the mask
+                  D: event prompts written by hand (events.csv)
+                  → pause: photos and prompts reviewed by hand (make_review.py --prompts)
 3. generate       each photo × each generator × each method
                   the API's file is saved byte for byte, untouched
                   logged: model, parameters, prompt, cost, time, refusals
@@ -54,8 +58,20 @@ whether a detector still recognises a family after a version change.
                   plus a dataset card
 ```
 
-Steps 1 and 2 run on Groq (`qwen/qwen3.8-27b`). The free tier allows 8,000
-tokens a minute, about 4 images a minute at 1024 px or 15 at 512 px.
+Steps 1 and 2 run on Groq (`qwen/qwen3.8-27b`) at temperature 0: at 0.2 it
+described one plain photo as "a collage of three photographs" two runs out of
+three. The free tier allows 1,000 output tokens a minute and counts each
+request's `max_tokens` against it, so with 600 reserved per photo the 100
+photos take about 90 minutes.
+
+Temperature 0 has its own failure: given open-ended examples, two thirds of the
+first edits were a red CLOSED sign or a big orange fire, and review rejected
+most of them as obvious. So `prompts.py --edits` gives each photo one of eight
+edit types in turn (remove an object, change existing text, add a vehicle, a
+cordon, flood water, subtle damage, a placard in a crowd, changed conditions;
+plus a small fire for `crisis` only), bans warning signs, and asks for a change
+that's easy to miss at first glance. The first version of each rewritten edit
+stays in `prompts.jsonl` as `edit_v1`.
 
 ### Don't leak the label through the format
 
@@ -86,6 +102,7 @@ that matter, and checks on the whole set at the end.
 | real | does the frame show the source? | `check_real`; disagreements go to a human |
 | prompts | no names of people | match against the names in the manifest and the source categories, plus a VLM pass |
 | generate | file opens; not blank or one colour; aspect ratio close to the photo's; not a refusal placeholder | code |
+| generate | solid black rectangles: the model sometimes returns the masked region painted black (16 of 112 edits with a black mask, 2 of 7 with the photo as mask, 0 of 3 with no mask) | `black_blocks` in `fake/log.csv`, then by eye; redo with `NO_MASK=1` |
 | generate | identifiable faces | face detection; every hit goes to a human, since a generator can draw someone real by accident |
 | generate (A) | is the subject there? | VLM: "is the Liberty Bell in this image?"; the answer sets the fake's `real_entity` |
 | edit (C) | did anything change, and how much? | pixel diff against the photo: the changed area should be small but not zero |
@@ -95,8 +112,8 @@ that matter, and checks on the whole set at the end.
 
 1. **Prompts**, before anything is generated: a bad prompt costs money and
    yields nothing usable.
-2. **Every fake** on the click-to-reject review page (about 280, half an
-   hour). The review also sets `real_entity` and `fiction` for the fakes.
+2. **Every fake** on the click-to-reject review page (about 180, twenty
+   minutes). The review also sets `real_entity` and `fiction` for the fakes.
 3. **A 10% sample** of the final manifest, rechecked. If several labels in
    one category are wrong, that whole category is reviewed again.
 
@@ -124,17 +141,20 @@ the report records a reason for overriding it.
 
 ## Size and cost
 
-| Part | Images | Cost |
+| Part | Images | Cost (batch) |
 |---|---|---|
-| A: 74 photos × 2 generators | 148 | about $4 |
-| C: 74 photos × 1 edit | 74 | about $3 |
-| D: 30 events × 2 generators | 60 | about $2 |
-| check and captions (Groq) | about 250 calls | free tier |
-| **Total** | **about 280 fakes + 100 real, each in 3 platform versions** | **about $10** |
+| A: 74 photos | 74 | about $0.50 |
+| C: 74 photos, each with its photo as input | 74 | about $0.90 |
+| D: 30 events | 30 | about $0.20 |
+| test images, retries and rejects (+30%) | | about $0.50 |
+| check and captions (Groq) | 100 calls | free tier |
+| **Total** | **about 180 fakes + 100 real, each in 3 platform versions** | **about $2–5** |
 
-Prices are from the xAI and OpenAI pricing pages in November 2026: Grok
-Imagine 2.0 is $0.04 per image; GPT Image is billed per token, about $0.013
-at medium quality and 1024×1024.
+From the OpenAI pricing page (November 2026): GPT Image 2.5 image output is
+$30 per 1M tokens and image input $8, both halved in the Batch API; a
+1024×1024 medium image is about $0.013 at standard prices (a third-party
+estimate: OpenAI publishes a calculator, not a table). `fake/log.csv`
+records the real cost of every request from its token counts.
 
 ## Categories
 
@@ -181,17 +201,24 @@ not the images.
 ```
 manifest.csv         one row per real photo: source, author, license, dates, category
 rejected.txt         Commons pages rejected in review, never picked again
-collect_real.py      step 0                         (done)
-make_review.py       the click-to-reject review page (done)
+prompts.jsonl        steps 1-2 output: per photo, what it shows, caption, edit, edit box
+events.csv           method D prompts, written by hand
+skip.txt             photos or prompts left out of generation, with the reason
+rejected_fakes.txt   fakes rejected in review, with the reason; `generate.py reject` moves them aside to be redone
+collect_real.py      step 0
+prompts.py           steps 1-2 (Groq)
+generate.py          step 3 (OpenAI Batch API; `sync` for a few test images at full price)
+make_review.py       click-to-reject review pages: photos, --prompts, --fakes
 fetch_real.py        download the photos in manifest.csv again (planned)
-check_real.py        step 1                         (planned)
-prompts.py           step 2                         (planned)
-generate.py          step 3                         (planned)
 platform.py          steps 5 and 6                  (planned)
 qa.py                the automatic checks           (planned)
-real/<category>/     downloaded photos    (not committed)
-fake/<method>/       generated images     (not committed)
-platform/            evaluation copies    (not committed)
+real/<category>/     downloaded photos              (not committed)
+fake/raw/            every API answer, byte for byte (not committed)
+fake/<A|C|D>/        the fakes used for evaluation  (not committed)
+fake/rejected/       fakes rejected in review, kept  (not committed)
+fake/log.csv         per request: tokens, cost, C2PA/IPTC marks, errors (not committed)
+fake/batches/        batch input files and batch ids (not committed)
+platform/            evaluation copies              (not committed)
 ```
 
 Only the manifest and scripts are committed. The photos are fetched again by
