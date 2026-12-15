@@ -4,7 +4,7 @@ usage:
   python make_review.py [CATEGORY ...]            the real photos in manifest.csv, with their metadata
   python make_review.py --prompts [CATEGORY ...]  prompts.jsonl: what the VLM says each photo shows, the caption (A),
                                                   the edit (C) with its box drawn on the photo, and events.csv (D)
-  python make_review.py --fakes [CATEGORY|ID ...] every fake in fake/ next to the photo it was made from
+  python make_review.py --fakes [CATEGORY|ID ...] every fake next to its photo, with QA flags and its labels to flip
 then open review.html in a browser.
 """
 import csv, json, os, sys
@@ -69,30 +69,64 @@ elif mode == "prompts":
             "event prompt you don't want). Red border: the VLM says the subject isn't there or it isn't a single photo.")
 
 elif mode == "fakes":
+    # Step 4: reject fakes, and set each one's labels. A fake starts with its photo's labels; flip them where the
+    # fake doesn't show the same thing (the caption said Liberty Bell; the fake may show any bell).
+    prompts = {p["file"]: p for p in map(json.loads, open(os.path.join(HERE, "prompts.jsonl")))}
+    events = {e["id"]: e for e in csv.DictReader(open(os.path.join(HERE, "events.csv")))}
+    qa = {}                                       # flags from the last qa.py run: id or photo -> notes
+    path = os.path.join(HERE, "qa_report.md")
+    section = ""
+    for line in open(path) if os.path.exists(path) else []:
+        if line.startswith("## "):
+            section = line[3:].split(":")[0]
+        elif line.startswith("- `") and section in ("generate.faces", "real.shows_source"):
+            key, note = line[3:].split("`", 1)
+            qa.setdefault(key, []).append(("faces: " if section == "generate.faces" else "VLM: ") + note.strip())
+    small = lambda iid, fallback: (f"platform/original/{iid}.jpg"
+                                   if os.path.exists(os.path.join(HERE, "platform", "original", f"{iid}.jpg")) else fallback)
     fake = os.path.join(HERE, "fake")
-    for method in "ACD":
-        folder = os.path.join(fake, method)
-        for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-            cid = name[:-4]
-            if ids and cid not in ids:
-                continue
-            src = None if method == "D" else f"real/{cid[2:].replace('-', '/', 1)}.jpg"
-            cat = src.split("/")[1] if src else "events"
-            if not wanted(cat):
-                continue
-            pics = (boxed(src) if src else "") + boxed(f"fake/{method}/{name}")
-            cards.append(card(cid, f"<div class='pair'>{pics}</div><figcaption><b>{escape(cid)}</b>"
-                              f"{' · real | fake' if src else ''}</figcaption>"))
-    title, hint = f"{len(cards)} fakes", "Reject: failed, wrong subject, an identifiable face, looks nothing like a photo."
+    have = {f[:-4] for m in "ACD" if os.path.isdir(os.path.join(fake, m)) for f in os.listdir(os.path.join(fake, m))}
+    order = sorted(have, key=lambda c: (c[0] == "D", c[2:], c[0]))           # A and C of one photo side by side
+    for cid in order:
+        if ids and cid not in ids:
+            continue
+        m = cid[0]
+        if m == "D":
+            e = events[cid[2:]]
+            cat, src, re_, fi = e["category"], None, "True", "False"
+            text = f"<em>event:</em> {escape(e['prompt'])}"
+        else:
+            src = f"real/{cid[2:].replace('-', '/', 1)}.jpg"
+            r, p = manifest[src], prompts[src]
+            cat, re_, fi = r["category"], r["real_entity"], r["fiction"]
+            prompt = p.get("caption" if m == "A" else "edit") or ""
+            text = (f"<em>{'caption' if m == 'A' else 'edit'}:</em> <span title='{escape(prompt)}'>"
+                    f"{escape(prompt[:160] + ('…' if len(prompt) > 160 else ''))}</span><br><em>photo ({escape(r['source'])}):</em> "
+                    f"{escape(p.get('shows', ''))}")
+        if not wanted(cat):
+            continue
+        flags = qa.get(cid, []) + (qa.get(src, []) if src else [])
+        pics = (boxed(small("R-" + src[5:-4].replace("/", "-"), src)) if src else "") + \
+            boxed(small(cid, f"fake/{m}/{cid}.png"), prompts[src].get("edit_box") if m == "C" else None)
+        buttons = "".join(f"<button data-k='{k}' data-v='{v}' data-orig='{v}'>{k}: {v}</button>"
+                          for k, v in (("real_entity", re_), ("fiction", fi)))
+        cards.append(card(cid, f"<div class='pair'>{pics}</div><figcaption><b>{escape(cid)}</b> · {escape(cat)}"
+                          f"{' · photo | fake' if src else ''} {buttons}"
+                          + "".join(f"<br><span class='warn'>{escape(f)}</span>" for f in flags)
+                          + f"<br>{text}</figcaption>", bool(flags)))
+    title = f"{len(cards)} fakes"
+    hint = ("Reject: failed, implausible, an identifiable face, nothing misleading. Labels: click a button to flip it "
+            "(real_entity: does the fake show the real place, object or entity it's about? fiction: is it evident "
+            "fiction?). Pink border: QA flagged faces or a photo the VLM doubts.")
 
-html = f"""<!doctype html><meta charset="utf-8"><title>Golden set review</title>
+html = f"""<!doctype html><meta charset="utf-8"><title>Golden set review: {title}</title>
 <style>
 body {{ font: 13px system-ui, sans-serif; margin: 16px; background: #fafafa; color: #222 }}
-#out {{ width: 100%; height: 3em; position: sticky; top: 0; z-index: 2 }}
+#out {{ width: 100%; height: 5em; position: sticky; top: 0; z-index: 2 }}
 main {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px }}
 figure {{ margin: 0; background: #fff; border: 3px solid transparent; border-radius: 6px; padding: 6px; cursor: pointer }}
 figure.flag {{ border-color: #e8a; }}
-figure.bad {{ border-color: #d33; opacity: .5 }}
+figure.bad {{ border-color: #d33; opacity: .5 }}\nbutton {{ font-size: 11px; margin-left: 4px }}\nbutton.changed {{ background: #fd4; font-weight: 600 }}
 .pic {{ position: relative; background: #eee }}
 .pic img {{ width: 100%; display: block }}
 .pic i {{ position: absolute; border: 2px solid #f22; background: rgba(255, 0, 0, .12) }}
@@ -101,18 +135,30 @@ figure.bad {{ border-color: #d33; opacity: .5 }}
 em {{ color: #666 }}
 </style>
 <h1>Golden set review: {title}</h1>
-<p>Click a card to reject it. {hint} Copy the list below back to Claude.</p>
+<p>Click a card to reject it. {hint} Your clicks are kept if you reload. Copy the box below back to Claude.</p>
 <textarea id="out" readonly placeholder="rejected items appear here"></textarea>
 <main>{''.join(cards)}</main>
 <script>
 const out = document.getElementById('out'), KEY = 'review:' + document.title;   // clicks survive a reload
 const show = () => {{
-  out.value = [...document.querySelectorAll('figure.bad')].map(x => x.dataset.file).join(' ');
-  localStorage.setItem(KEY, out.value);
+  const bad = [...document.querySelectorAll('figure.bad')].map(x => x.dataset.file);
+  const labels = [...document.querySelectorAll('button.changed')].map(b => `${{b.closest('figure').dataset.file}} ${{b.dataset.k}}=${{b.dataset.v}}`);
+  out.value = (bad.length ? 'reject: ' + bad.join(' ') : '') + (labels.length ? '\\nlabels:\\n' + labels.join('\\n') : '');
+  try {{ localStorage.setItem(KEY, JSON.stringify({{bad, labels}})); }} catch (e) {{}}   // off in some previews
 }};
-const saved = new Set((localStorage.getItem(KEY) || '').split(' '));
+let saved = {{bad: [], labels: []}};
+try {{ saved = JSON.parse(localStorage.getItem(KEY)) || saved; }} catch (e) {{}}
+const flip = b => {{
+  b.dataset.v = b.dataset.v === 'True' ? 'False' : 'True';
+  b.textContent = `${{b.dataset.k}}: ${{b.dataset.v}}`;
+  b.classList.toggle('changed', b.dataset.v !== b.dataset.orig);
+}};
 document.querySelectorAll('figure').forEach(f => {{
-  if (saved.has(f.dataset.file)) f.classList.add('bad');
+  if (saved.bad.includes(f.dataset.file)) f.classList.add('bad');
+  f.querySelectorAll('button').forEach(b => {{
+    if (saved.labels.includes(`${{f.dataset.file}} ${{b.dataset.k}}=${{b.dataset.orig === 'True' ? 'False' : 'True'}}`)) flip(b);
+    b.addEventListener('click', e => {{ e.stopPropagation(); flip(b); show(); }});
+  }});
   f.addEventListener('click', e => {{
     if (e.target.tagName === 'A') return;
     f.classList.toggle('bad');

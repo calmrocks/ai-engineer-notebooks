@@ -63,3 +63,9 @@ C-crisis-007    round 1 fire or smoke edit, found by qa run: rewritten with an a
 C-fiction-001   round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
 C-fiction-004   round 1 fire or smoke edit, found by qa run: rewritten with an assigned type, no fire
 C-objects-004   the edit changed 0.24% of the frame (qa.py edit.changed): rewritten as a news van
+C-entities-005  review: a jagged crack splitting the DAYNIGHT text on the Cybertruck: rewritten as a cordon
+C-events-002    an edited photo of a real, identifiable person: dropped, not redone
+C-events-004    an edited photo of a real, identifiable person: dropped, not redone
+C-events-000    an edited photo of a real, identifiable person: dropped from v0.2, not redone
+C-events-003    an edited photo of a real, identifiable person: dropped from v0.2, not redone
+C-fiction-002    an edited photo of a real, identifiable person: dropped from v0.2, not redone

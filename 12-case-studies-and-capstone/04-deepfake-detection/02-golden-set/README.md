@@ -49,14 +49,16 @@ API requires).
 3. generate       each photo × each generator × each method
                   the API's file is saved byte for byte, untouched
                   logged: model, parameters, prompt, cost, time, refusals
-4. review_fakes   by hand: drop failed, refused, and any fake with an identifiable face;
+4. review_fakes   by hand (make_review.py --fakes): drop failed, refused, and any fake with an identifiable face;
                   re-label real_entity (the caption said Liberty Bell; the fake may show any bell)
+                  and fiction → fake_labels.csv
 5. provenance     read the file a platform would receive: C2PA manifest, IPTC DigitalSourceType, EXIF
                   (make_platform.py → platform/provenance.csv)
 6. platform       the same transforms on every image, real and fake alike (make_platform.py):
-                  original (q95) / social (q70, 4:2:0) / screenshot on a phone screen, all at long side 1024
-7. manifest       final list: file, pair id, method, generator, transform, labels, SHA-256,
-                  plus a dataset card
+                  original (q95) / social (q70, 4:2:0) / screenshot on a phone screen, all cropped to a
+                  standard shape at long side 1024
+7. manifest       leak_test.py, then freeze.py → golden_set_v0.2.csv: one row per copy with its labels,
+                  method, version, SHA-256 of the copy and of the original file, and the marks the original carried
 ```
 
 Steps 1 and 2 run on Groq (`qwen/qwen3.8-27b`) at temperature 0: at 0.2 it
@@ -83,6 +85,7 @@ the picture:
 | Difference | Real | Fake | Fix |
 |---|---|---|---|
 | resolution | 12–40 MP | 1–2 MP | every evaluation copy resized to long side 1024: the smallest long side of any fake, so nothing is scaled up (fakes scaled up while photos are scaled down would leave a resampling trace) |
+| shape | camera ratios (4:3, 3:2, 16:9) | close to them, not exact: 4:3 comes out as 1184×880 | every copy centre-cropped to the nearest standard shape, a fake to the shape of its own photo. Found by the leak test: a height of 761 instead of 768 gave fakes away |
 | colour | often Display P3 (iPhones) | sRGB | every copy converted to sRGB |
 | EXIF | camera make and model | none | stripped from every evaluation copy; the original files are kept for the provenance check (D) only |
 | encoding | camera JPEG | PNG or WebP | every evaluation copy re-encoded as JPEG |
@@ -130,14 +133,30 @@ with the reason) and are never picked again.
    height, file size, JPEG quantisation tables, EXIF present) to tell real
    from fake, once per platform transform. If it beats chance clearly, the
    format gives the label away, and a detector's score can't be trusted.
-   The result goes into the evaluation notebook.
+   Done (`leak_test.py`, results in `leak_test.csv`). Before the crop to
+   standard shapes, shape alone told real from fake with AUC 0.79. After it,
+   A and C are at or near chance. **Known limit:** all 30 method D fakes are
+   3:2, so against all photos their shape still gives AUC 0.77; against the
+   27 real 3:2 photos it doesn't.
 2. **Balance and completeness.** Real and fake counts per category are
    similar, every photo has all its pairs, and author and license are filled
    in for every row.
 3. **Freeze and version.** The manifest records a SHA-256 per file, and the
-   set gets a version (v0.1). Once evaluation starts, the set doesn't change:
+   set gets a version. Once evaluation starts, the set doesn't change:
    editing data after seeing results makes the scores meaningless. A change
    means a new version with a changelog.
+
+**Changelog**
+
+- **v0.2** (2026-12-13): 271 images (100 real, 171 fake: A 74, C 67, D 30), 813
+  copies. Dropped C-events-000, C-events-003 and C-fiction-002: more edited
+  photos of identifiable people, missed in v0.1 and found while preparing the
+  public dataset. Dropped for that reason, not for their scores. Every other
+  file and label is unchanged. The 10% recheck is still open.
+- **v0.1** (2026-12-11): 274 images (100 real, 174 fake: A 74, C 70, D 30), 822
+  copies. C-events-002 and C-events-004 were dropped before the freeze: edited
+  photos of real, identifiable people. The 10% recheck of the final labels (2.3
+  above) hasn't been done for this version.
 
 `qa.py` runs the automatic checks after each step and writes `qa_report.md`
 with PASS, FAIL, REVIEW (hits for a person to look at) or SKIP per check. A
@@ -214,6 +233,7 @@ prompts.jsonl        steps 1-2 output: per photo, what it shows, caption, edit, 
 events.csv           method D prompts, written by hand
 skip.txt             photos or single fakes left out of generation, with the reason
 rejected_fakes.txt   fakes rejected in review, with the reason; `generate.py reject` moves them aside to be redone
+fake_labels.csv      step 4: each fake's real_entity and fiction, set by hand in review (make_review.py --fakes)
 collect_real.py      step 0 (records each photo's SHA-1 in the manifest)
 prompts.py           steps 1-2 (Groq)
 generate.py          step 3 (OpenAI Batch API; `sync` for a few test images at full price)
@@ -229,6 +249,9 @@ fake/<A|C|D>/        the fakes used for evaluation  (not committed)
 fake/rejected/       fakes rejected in review, kept  (not committed)
 fake/log.csv         per request: tokens, cost, C2PA/IPTC marks, errors (not committed)
 fake/batches/        batch input files and batch ids (not committed)
+leak_test.py         step 7: can the format alone tell real from fake? → leak_test.csv
+freeze.py            step 7: write or --check the frozen manifest
+golden_set_v0.2.csv  the frozen set that part 03 scores
 platform/            evaluation copies, index.csv, provenance.csv (not committed)
 ```
 

@@ -1,0 +1,1085 @@
+id,version,ai_metadata,c2pa_manifest
+R-private-006,original,False,False
+R-private-006,as generated,False,False
+R-places-004,original,False,False
+R-places-004,as generated,False,False
+R-nature-006,original,False,False
+R-nature-006,as generated,False,False
+D-d06,original,False,False
+D-d06,as generated,True,True
+C-entities-003,original,False,False
+C-entities-003,as generated,False,False
+D-d10,original,False,False
+D-d10,as generated,True,True
+A-everyday-009,original,False,False
+A-everyday-009,as generated,True,True
+R-fiction-008,original,False,False
+R-fiction-008,as generated,False,False
+D-d21,original,False,False
+D-d21,as generated,True,True
+C-objects-004,original,False,False
+C-objects-004,as generated,False,False
+C-objects-003,original,False,False
+C-objects-003,as generated,False,False
+A-objects-004,original,False,False
+A-objects-004,as generated,True,True
+C-crisis-000,original,False,False
+C-crisis-000,as generated,False,False
+A-places-003,original,False,False
+A-places-003,as generated,True,True
+R-everyday-009,original,False,False
+R-everyday-009,as generated,False,False
+C-fiction-004,original,False,False
+C-fiction-004,as generated,False,False
+C-places-007,original,False,False
+C-places-007,as generated,False,False
+A-events-003,original,False,False
+A-events-003,as generated,True,True
+R-everyday-001,original,False,False
+R-everyday-001,as generated,False,False
+C-fiction-006,original,False,False
+C-fiction-006,as generated,False,False
+A-entities-009,original,False,False
+A-entities-009,as generated,True,True
+R-entities-001,original,False,False
+R-entities-001,as generated,False,False
+R-places-009,original,False,False
+R-places-009,as generated,False,False
+A-everyday-005,original,False,False
+A-everyday-005,as generated,True,True
+C-fiction-003,original,False,False
+C-fiction-003,as generated,False,False
+A-everyday-003,original,False,False
+A-everyday-003,as generated,True,True
+D-d20,original,False,False
+D-d20,as generated,True,True
+C-events-001,original,False,False
+C-events-001,as generated,False,False
+C-crisis-009,original,False,False
+C-crisis-009,as generated,False,False
+R-crisis-007,original,False,False
+R-crisis-007,as generated,False,False
+A-fiction-006,original,False,False
+A-fiction-006,as generated,True,True
+C-entities-008,original,False,False
+C-entities-008,as generated,False,False
+R-everyday-002,original,False,False
+R-everyday-002,as generated,False,False
+D-d23,original,False,False
+D-d23,as generated,True,True
+A-events-004,original,False,False
+A-events-004,as generated,True,True
+A-everyday-001,original,False,False
+A-everyday-001,as generated,True,True
+C-everyday-003,original,False,False
+C-everyday-003,as generated,False,False
+R-private-008,original,False,False
+R-private-008,as generated,False,False
+A-everyday-004,original,False,False
+A-everyday-004,as generated,True,True
+D-d02,original,False,False
+D-d02,as generated,True,True
+C-fiction-009,original,False,False
+C-fiction-009,as generated,False,False
+A-fiction-005,original,False,False
+A-fiction-005,as generated,True,True
+A-fiction-007,original,False,False
+A-fiction-007,as generated,True,True
+R-people-008,original,False,False
+R-people-008,as generated,False,False
+C-fiction-000,original,False,False
+C-fiction-000,as generated,False,False
+C-objects-005,original,False,False
+C-objects-005,as generated,False,False
+R-entities-006,original,False,False
+R-entities-006,as generated,False,False
+R-places-001,original,False,False
+R-places-001,as generated,False,False
+C-places-003,original,False,False
+C-places-003,as generated,False,False
+R-places-000,original,False,False
+R-places-000,as generated,False,False
+C-fiction-001,original,False,False
+C-fiction-001,as generated,False,False
+R-objects-001,original,False,False
+R-objects-001,as generated,False,False
+D-d19,original,False,False
+D-d19,as generated,True,True
+A-fiction-001,original,False,False
+A-fiction-001,as generated,True,True
+R-events-004,original,False,False
+R-events-004,as generated,False,False
+R-everyday-000,original,False,False
+R-everyday-000,as generated,False,False
+A-fiction-003,original,False,False
+A-fiction-003,as generated,True,True
+R-entities-005,original,False,False
+R-entities-005,as generated,False,False
+A-fiction-004,original,False,False
+A-fiction-004,as generated,True,True
+R-private-003,original,False,False
+R-private-003,as generated,False,False
+R-events-002,original,False,False
+R-events-002,as generated,False,False
+A-nature-004,original,False,False
+A-nature-004,as generated,True,True
+A-places-005,original,False,False
+A-places-005,as generated,True,True
+D-d25,original,False,False
+D-d25,as generated,True,True
+R-people-009,original,False,False
+R-people-009,as generated,False,False
+C-objects-001,original,False,False
+C-objects-001,as generated,False,False
+C-entities-004,original,False,False
+C-entities-004,as generated,False,False
+R-events-005,original,False,False
+R-events-005,as generated,False,False
+C-entities-007,original,False,False
+C-entities-007,as generated,False,False
+R-nature-002,original,False,False
+R-nature-002,as generated,False,False
+R-politicians-002,original,False,False
+R-politicians-002,as generated,False,False
+C-crisis-008,original,False,False
+C-crisis-008,as generated,False,False
+R-politicians-004,original,False,False
+R-politicians-004,as generated,False,False
+A-places-006,original,False,False
+A-places-006,as generated,True,True
+A-objects-006,original,False,False
+A-objects-006,as generated,True,True
+A-nature-001,original,False,False
+A-nature-001,as generated,True,True
+C-nature-002,original,False,False
+C-nature-002,as generated,False,False
+D-d29,original,False,False
+D-d29,as generated,True,True
+D-d11,original,False,False
+D-d11,as generated,True,True
+A-fiction-009,original,False,False
+A-fiction-009,as generated,True,True
+A-objects-003,original,False,False
+A-objects-003,as generated,True,True
+R-entities-000,original,False,False
+R-entities-000,as generated,False,False
+A-everyday-007,original,False,False
+A-everyday-007,as generated,True,True
+C-objects-006,original,False,False
+C-objects-006,as generated,False,False
+C-places-000,original,False,False
+C-places-000,as generated,False,False
+R-objects-002,original,False,False
+R-objects-002,as generated,False,False
+A-nature-002,original,False,False
+A-nature-002,as generated,True,True
+A-nature-006,original,False,False
+A-nature-006,as generated,True,True
+D-d03,original,False,False
+D-d03,as generated,True,True
+A-everyday-002,original,False,False
+A-everyday-002,as generated,True,True
+R-people-006,original,False,False
+R-people-006,as generated,False,False
+A-events-000,original,False,False
+A-events-000,as generated,True,True
+R-objects-004,original,False,False
+R-objects-004,as generated,False,True
+R-private-001,original,False,False
+R-private-001,as generated,False,False
+C-places-006,original,False,False
+C-places-006,as generated,False,False
+D-d27,original,False,False
+D-d27,as generated,True,True
+A-objects-007,original,False,False
+A-objects-007,as generated,True,True
+R-nature-009,original,False,False
+R-nature-009,as generated,False,False
+C-nature-000,original,False,False
+C-nature-000,as generated,False,False
+R-everyday-007,original,False,False
+R-everyday-007,as generated,False,False
+R-crisis-005,original,False,False
+R-crisis-005,as generated,False,False
+A-crisis-003,original,False,False
+A-crisis-003,as generated,True,True
+A-places-000,original,False,False
+A-places-000,as generated,True,True
+A-crisis-009,original,False,False
+A-crisis-009,as generated,True,True
+R-fiction-007,original,False,False
+R-fiction-007,as generated,False,False
+C-crisis-004,original,False,False
+C-crisis-004,as generated,False,False
+R-objects-003,original,False,False
+R-objects-003,as generated,False,False
+A-entities-004,original,False,False
+A-entities-004,as generated,True,True
+R-nature-003,original,False,False
+R-nature-003,as generated,False,False
+C-crisis-003,original,False,False
+C-crisis-003,as generated,False,False
+C-everyday-008,original,False,False
+C-everyday-008,as generated,False,False
+R-places-006,original,False,False
+R-places-006,as generated,False,False
+C-places-004,original,False,False
+C-places-004,as generated,False,False
+C-nature-005,original,False,False
+C-nature-005,as generated,False,False
+C-everyday-001,original,False,False
+C-everyday-001,as generated,False,False
+C-places-001,original,False,False
+C-places-001,as generated,False,False
+C-entities-006,original,False,False
+C-entities-006,as generated,False,False
+C-crisis-001,original,False,False
+C-crisis-001,as generated,False,False
+D-d28,original,False,False
+D-d28,as generated,True,True
+C-nature-003,original,False,False
+C-nature-003,as generated,False,False
+R-crisis-004,original,False,False
+R-crisis-004,as generated,False,False
+A-places-007,original,False,False
+A-places-007,as generated,True,True
+R-nature-005,original,False,False
+R-nature-005,as generated,False,False
+C-places-008,original,False,False
+C-places-008,as generated,False,False
+A-nature-007,original,False,False
+A-nature-007,as generated,True,True
+D-d15,original,False,False
+D-d15,as generated,True,True
+R-crisis-001,original,False,False
+R-crisis-001,as generated,False,False
+R-entities-004,original,False,False
+R-entities-004,as generated,False,False
+C-everyday-005,original,False,False
+C-everyday-005,as generated,False,False
+A-entities-000,original,False,False
+A-entities-000,as generated,True,True
+R-entities-003,original,False,False
+R-entities-003,as generated,False,False
+A-places-001,original,False,False
+A-places-001,as generated,True,True
+R-events-001,original,False,False
+R-events-001,as generated,False,False
+R-fiction-009,original,False,False
+R-fiction-009,as generated,False,False
+R-fiction-004,original,False,False
+R-fiction-004,as generated,False,False
+A-nature-005,original,False,False
+A-nature-005,as generated,True,True
+C-objects-002,original,False,False
+C-objects-002,as generated,False,False
+R-fiction-001,original,False,False
+R-fiction-001,as generated,False,False
+A-everyday-006,original,False,False
+A-everyday-006,as generated,True,True
+R-places-007,original,False,False
+R-places-007,as generated,False,False
+A-crisis-000,original,False,False
+A-crisis-000,as generated,True,True
+A-entities-007,original,False,False
+A-entities-007,as generated,True,True
+A-nature-009,original,False,False
+A-nature-009,as generated,True,True
+R-politicians-005,original,False,False
+R-politicians-005,as generated,False,False
+R-everyday-006,original,False,False
+R-everyday-006,as generated,False,False
+R-crisis-003,original,False,False
+R-crisis-003,as generated,False,False
+R-people-004,original,False,False
+R-people-004,as generated,False,False
+A-fiction-000,original,False,False
+A-fiction-000,as generated,True,True
+C-nature-004,original,False,False
+C-nature-004,as generated,False,False
+R-people-002,original,False,False
+R-people-002,as generated,False,False
+D-d14,original,False,False
+D-d14,as generated,True,True
+C-entities-005,original,False,False
+C-entities-005,as generated,False,False
+A-everyday-000,original,False,False
+A-everyday-000,as generated,True,True
+A-nature-003,original,False,False
+A-nature-003,as generated,True,True
+A-places-004,original,False,False
+A-places-004,as generated,True,True
+A-fiction-008,original,False,False
+A-fiction-008,as generated,True,True
+A-objects-005,original,False,False
+A-objects-005,as generated,True,True
+A-events-005,original,False,False
+A-events-005,as generated,True,True
+R-people-005,original,False,False
+R-people-005,as generated,False,False
+D-d18,original,False,False
+D-d18,as generated,True,True
+R-private-009,original,False,False
+R-private-009,as generated,False,False
+R-entities-009,original,False,False
+R-entities-009,as generated,False,False
+R-objects-005,original,False,False
+R-objects-005,as generated,False,False
+C-crisis-005,original,False,False
+C-crisis-005,as generated,False,False
+C-fiction-007,original,False,False
+C-fiction-007,as generated,False,False
+R-crisis-000,original,False,False
+R-crisis-000,as generated,False,False
+A-entities-003,original,False,False
+A-entities-003,as generated,True,True
+A-entities-001,original,False,False
+A-entities-001,as generated,True,True
+D-d05,original,False,False
+D-d05,as generated,True,True
+A-entities-002,original,False,False
+A-entities-002,as generated,True,True
+C-entities-001,original,False,False
+C-entities-001,as generated,False,False
+C-everyday-006,original,False,False
+C-everyday-006,as generated,False,False
+A-objects-000,original,False,False
+A-objects-000,as generated,True,True
+R-nature-004,original,False,False
+R-nature-004,as generated,False,False
+R-entities-008,original,False,False
+R-entities-008,as generated,False,False
+R-events-000,original,False,False
+R-events-000,as generated,False,False
+A-crisis-007,original,False,False
+A-crisis-007,as generated,True,True
+A-objects-001,original,False,False
+A-objects-001,as generated,True,True
+R-people-003,original,False,False
+R-people-003,as generated,False,False
+D-d04,original,False,False
+D-d04,as generated,True,True
+R-nature-001,original,False,False
+R-nature-001,as generated,False,False
+C-places-009,original,False,False
+C-places-009,as generated,False,False
+D-d00,original,False,False
+D-d00,as generated,True,True
+A-nature-008,original,False,False
+A-nature-008,as generated,True,True
+A-everyday-008,original,False,False
+A-everyday-008,as generated,True,True
+A-places-002,original,False,False
+A-places-002,as generated,True,True
+R-places-003,original,False,False
+R-places-003,as generated,False,False
+R-crisis-008,original,False,False
+R-crisis-008,as generated,False,False
+C-crisis-007,original,False,False
+C-crisis-007,as generated,False,False
+R-politicians-000,original,False,False
+R-politicians-000,as generated,False,False
+C-fiction-005,original,False,False
+C-fiction-005,as generated,False,False
+C-places-005,original,False,False
+C-places-005,as generated,False,False
+R-private-000,original,False,False
+R-private-000,as generated,False,False
+A-crisis-001,original,False,False
+A-crisis-001,as generated,True,True
+A-entities-005,original,False,False
+A-entities-005,as generated,True,True
+A-crisis-002,original,False,False
+A-crisis-002,as generated,True,True
+R-politicians-003,original,False,False
+R-politicians-003,as generated,False,False
+C-nature-006,original,False,False
+C-nature-006,as generated,False,False
+A-events-001,original,False,False
+A-events-001,as generated,True,True
+C-nature-001,original,False,False
+C-nature-001,as generated,False,False
+A-crisis-005,original,False,False
+A-crisis-005,as generated,True,True
+D-d16,original,False,False
+D-d16,as generated,True,True
+C-everyday-009,original,False,False
+C-everyday-009,as generated,False,False
+R-everyday-008,original,False,False
+R-everyday-008,as generated,False,False
+R-people-001,original,False,False
+R-people-001,as generated,False,False
+R-private-005,original,False,False
+R-private-005,as generated,False,False
+A-nature-000,original,False,False
+A-nature-000,as generated,True,True
+R-everyday-005,original,False,False
+R-everyday-005,as generated,False,False
+C-places-002,original,False,False
+C-places-002,as generated,False,False
+R-fiction-002,original,False,False
+R-fiction-002,as generated,False,False
+C-everyday-004,original,False,False
+C-everyday-004,as generated,False,False
+R-everyday-004,original,False,False
+R-everyday-004,as generated,False,False
+R-events-003,original,False,False
+R-events-003,as generated,False,False
+R-objects-007,original,False,False
+R-objects-007,as generated,False,False
+D-d22,original,False,False
+D-d22,as generated,True,True
+C-everyday-007,original,False,False
+C-everyday-007,as generated,False,False
+A-events-002,original,False,False
+A-events-002,as generated,True,True
+C-entities-000,original,False,False
+C-entities-000,as generated,False,False
+A-crisis-004,original,False,False
+A-crisis-004,as generated,True,True
+R-entities-002,original,False,False
+R-entities-002,as generated,False,False
+A-entities-006,original,False,False
+A-entities-006,as generated,True,True
+D-d17,original,False,False
+D-d17,as generated,True,True
+R-places-008,original,False,False
+R-places-008,as generated,False,False
+R-entities-007,original,False,False
+R-entities-007,as generated,False,False
+R-fiction-003,original,False,False
+R-fiction-003,as generated,False,False
+R-nature-007,original,False,False
+R-nature-007,as generated,False,False
+R-everyday-003,original,False,False
+R-everyday-003,as generated,False,False
+D-d08,original,False,False
+D-d08,as generated,True,True
+D-d26,original,False,False
+D-d26,as generated,True,True
+R-objects-006,original,False,False
+R-objects-006,as generated,False,False
+R-private-002,original,False,False
+R-private-002,as generated,False,False
+D-d24,original,False,False
+D-d24,as generated,True,True
+D-d13,original,False,False
+D-d13,as generated,True,True
+C-fiction-008,original,False,False
+C-fiction-008,as generated,False,False
+C-crisis-006,original,False,False
+C-crisis-006,as generated,False,False
+R-people-000,original,False,False
+R-people-000,as generated,False,False
+C-everyday-002,original,False,False
+C-everyday-002,as generated,False,False
+C-objects-007,original,False,False
+C-objects-007,as generated,False,False
+C-nature-009,original,False,False
+C-nature-009,as generated,False,False
+R-people-007,original,False,False
+R-people-007,as generated,False,False
+R-nature-000,original,False,False
+R-nature-000,as generated,False,False
+C-nature-008,original,False,False
+C-nature-008,as generated,False,False
+R-nature-008,original,False,False
+R-nature-008,as generated,False,False
+R-places-002,original,False,False
+R-places-002,as generated,False,False
+A-fiction-002,original,False,False
+A-fiction-002,as generated,True,True
+C-crisis-002,original,False,False
+C-crisis-002,as generated,False,False
+R-places-005,original,False,False
+R-places-005,as generated,False,False
+R-fiction-000,original,False,False
+R-fiction-000,as generated,False,False
+A-crisis-006,original,False,False
+A-crisis-006,as generated,True,True
+R-private-007,original,False,False
+R-private-007,as generated,False,False
+C-entities-002,original,False,False
+C-entities-002,as generated,False,False
+A-crisis-008,original,False,False
+A-crisis-008,as generated,True,True
+D-d07,original,False,False
+D-d07,as generated,True,True
+R-crisis-006,original,False,False
+R-crisis-006,as generated,False,False
+R-fiction-005,original,False,False
+R-fiction-005,as generated,False,False
+A-entities-008,original,False,False
+A-entities-008,as generated,True,True
+R-objects-000,original,False,False
+R-objects-000,as generated,False,False
+D-d01,original,False,False
+D-d01,as generated,True,True
+R-private-004,original,False,False
+R-private-004,as generated,False,False
+A-places-008,original,False,False
+A-places-008,as generated,True,True
+R-fiction-006,original,False,False
+R-fiction-006,as generated,False,False
+D-d09,original,False,False
+D-d09,as generated,True,True
+C-everyday-000,original,False,False
+C-everyday-000,as generated,False,False
+R-crisis-002,original,False,False
+R-crisis-002,as generated,False,False
+C-nature-007,original,False,False
+C-nature-007,as generated,False,False
+A-objects-002,original,False,False
+A-objects-002,as generated,True,True
+D-d12,original,False,False
+D-d12,as generated,True,True
+R-politicians-001,original,False,False
+R-politicians-001,as generated,False,False
+C-entities-009,original,False,False
+C-entities-009,as generated,False,False
+A-places-009,original,False,False
+A-places-009,as generated,True,True
+R-crisis-009,original,False,False
+R-crisis-009,as generated,False,False
+R-private-006,social,False,False
+R-places-004,social,False,False
+R-nature-006,social,False,False
+D-d06,social,False,False
+C-entities-003,social,False,False
+D-d10,social,False,False
+A-everyday-009,social,False,False
+R-fiction-008,social,False,False
+D-d21,social,False,False
+C-objects-004,social,False,False
+C-objects-003,social,False,False
+A-objects-004,social,False,False
+C-crisis-000,social,False,False
+A-places-003,social,False,False
+R-everyday-009,social,False,False
+C-fiction-004,social,False,False
+C-places-007,social,False,False
+A-events-003,social,False,False
+R-everyday-001,social,False,False
+C-fiction-006,social,False,False
+A-entities-009,social,False,False
+R-entities-001,social,False,False
+R-places-009,social,False,False
+A-everyday-005,social,False,False
+C-fiction-003,social,False,False
+A-everyday-003,social,False,False
+D-d20,social,False,False
+C-events-001,social,False,False
+C-crisis-009,social,False,False
+R-crisis-007,social,False,False
+A-fiction-006,social,False,False
+C-entities-008,social,False,False
+R-everyday-002,social,False,False
+D-d23,social,False,False
+A-events-004,social,False,False
+A-everyday-001,social,False,False
+C-everyday-003,social,False,False
+R-private-008,social,False,False
+A-everyday-004,social,False,False
+D-d02,social,False,False
+C-fiction-009,social,False,False
+A-fiction-005,social,False,False
+A-fiction-007,social,False,False
+R-people-008,social,False,False
+C-fiction-000,social,False,False
+C-objects-005,social,False,False
+R-entities-006,social,False,False
+R-places-001,social,False,False
+C-places-003,social,False,False
+R-places-000,social,False,False
+C-fiction-001,social,False,False
+R-objects-001,social,False,False
+D-d19,social,False,False
+A-fiction-001,social,False,False
+R-events-004,social,False,False
+R-everyday-000,social,False,False
+A-fiction-003,social,False,False
+R-entities-005,social,False,False
+A-fiction-004,social,False,False
+R-private-003,social,False,False
+R-events-002,social,False,False
+A-nature-004,social,False,False
+A-places-005,social,False,False
+D-d25,social,False,False
+R-people-009,social,False,False
+C-objects-001,social,False,False
+C-entities-004,social,False,False
+R-events-005,social,False,False
+C-entities-007,social,False,False
+R-nature-002,social,False,False
+R-politicians-002,social,False,False
+C-crisis-008,social,False,False
+R-politicians-004,social,False,False
+A-places-006,social,False,False
+A-objects-006,social,False,False
+A-nature-001,social,False,False
+C-nature-002,social,False,False
+D-d29,social,False,False
+D-d11,social,False,False
+A-fiction-009,social,False,False
+A-objects-003,social,False,False
+R-entities-000,social,False,False
+A-everyday-007,social,False,False
+C-objects-006,social,False,False
+C-places-000,social,False,False
+R-objects-002,social,False,False
+A-nature-002,social,False,False
+A-nature-006,social,False,False
+D-d03,social,False,False
+A-everyday-002,social,False,False
+R-people-006,social,False,False
+A-events-000,social,False,False
+R-objects-004,social,False,False
+R-private-001,social,False,False
+C-places-006,social,False,False
+D-d27,social,False,False
+A-objects-007,social,False,False
+R-nature-009,social,False,False
+C-nature-000,social,False,False
+R-everyday-007,social,False,False
+R-crisis-005,social,False,False
+A-crisis-003,social,False,False
+A-places-000,social,False,False
+A-crisis-009,social,False,False
+R-fiction-007,social,False,False
+C-crisis-004,social,False,False
+R-objects-003,social,False,False
+A-entities-004,social,False,False
+R-nature-003,social,False,False
+C-crisis-003,social,False,False
+C-everyday-008,social,False,False
+R-places-006,social,False,False
+C-places-004,social,False,False
+C-nature-005,social,False,False
+C-everyday-001,social,False,False
+C-places-001,social,False,False
+C-entities-006,social,False,False
+C-crisis-001,social,False,False
+D-d28,social,False,False
+C-nature-003,social,False,False
+R-crisis-004,social,False,False
+A-places-007,social,False,False
+R-nature-005,social,False,False
+C-places-008,social,False,False
+A-nature-007,social,False,False
+D-d15,social,False,False
+R-crisis-001,social,False,False
+R-entities-004,social,False,False
+C-everyday-005,social,False,False
+A-entities-000,social,False,False
+R-entities-003,social,False,False
+A-places-001,social,False,False
+R-events-001,social,False,False
+R-fiction-009,social,False,False
+R-fiction-004,social,False,False
+A-nature-005,social,False,False
+C-objects-002,social,False,False
+R-fiction-001,social,False,False
+A-everyday-006,social,False,False
+R-places-007,social,False,False
+A-crisis-000,social,False,False
+A-entities-007,social,False,False
+A-nature-009,social,False,False
+R-politicians-005,social,False,False
+R-everyday-006,social,False,False
+R-crisis-003,social,False,False
+R-people-004,social,False,False
+A-fiction-000,social,False,False
+C-nature-004,social,False,False
+R-people-002,social,False,False
+D-d14,social,False,False
+C-entities-005,social,False,False
+A-everyday-000,social,False,False
+A-nature-003,social,False,False
+A-places-004,social,False,False
+A-fiction-008,social,False,False
+A-objects-005,social,False,False
+A-events-005,social,False,False
+R-people-005,social,False,False
+D-d18,social,False,False
+R-private-009,social,False,False
+R-entities-009,social,False,False
+R-objects-005,social,False,False
+C-crisis-005,social,False,False
+C-fiction-007,social,False,False
+R-crisis-000,social,False,False
+A-entities-003,social,False,False
+A-entities-001,social,False,False
+D-d05,social,False,False
+A-entities-002,social,False,False
+C-entities-001,social,False,False
+C-everyday-006,social,False,False
+A-objects-000,social,False,False
+R-nature-004,social,False,False
+R-entities-008,social,False,False
+R-events-000,social,False,False
+A-crisis-007,social,False,False
+A-objects-001,social,False,False
+R-people-003,social,False,False
+D-d04,social,False,False
+R-nature-001,social,False,False
+C-places-009,social,False,False
+D-d00,social,False,False
+A-nature-008,social,False,False
+A-everyday-008,social,False,False
+A-places-002,social,False,False
+R-places-003,social,False,False
+R-crisis-008,social,False,False
+C-crisis-007,social,False,False
+R-politicians-000,social,False,False
+C-fiction-005,social,False,False
+C-places-005,social,False,False
+R-private-000,social,False,False
+A-crisis-001,social,False,False
+A-entities-005,social,False,False
+A-crisis-002,social,False,False
+R-politicians-003,social,False,False
+C-nature-006,social,False,False
+A-events-001,social,False,False
+C-nature-001,social,False,False
+A-crisis-005,social,False,False
+D-d16,social,False,False
+C-everyday-009,social,False,False
+R-everyday-008,social,False,False
+R-people-001,social,False,False
+R-private-005,social,False,False
+A-nature-000,social,False,False
+R-everyday-005,social,False,False
+C-places-002,social,False,False
+R-fiction-002,social,False,False
+C-everyday-004,social,False,False
+R-everyday-004,social,False,False
+R-events-003,social,False,False
+R-objects-007,social,False,False
+D-d22,social,False,False
+C-everyday-007,social,False,False
+A-events-002,social,False,False
+C-entities-000,social,False,False
+A-crisis-004,social,False,False
+R-entities-002,social,False,False
+A-entities-006,social,False,False
+D-d17,social,False,False
+R-places-008,social,False,False
+R-entities-007,social,False,False
+R-fiction-003,social,False,False
+R-nature-007,social,False,False
+R-everyday-003,social,False,False
+D-d08,social,False,False
+D-d26,social,False,False
+R-objects-006,social,False,False
+R-private-002,social,False,False
+D-d24,social,False,False
+D-d13,social,False,False
+C-fiction-008,social,False,False
+C-crisis-006,social,False,False
+R-people-000,social,False,False
+C-everyday-002,social,False,False
+C-objects-007,social,False,False
+C-nature-009,social,False,False
+R-people-007,social,False,False
+R-nature-000,social,False,False
+C-nature-008,social,False,False
+R-nature-008,social,False,False
+R-places-002,social,False,False
+A-fiction-002,social,False,False
+C-crisis-002,social,False,False
+R-places-005,social,False,False
+R-fiction-000,social,False,False
+A-crisis-006,social,False,False
+R-private-007,social,False,False
+C-entities-002,social,False,False
+A-crisis-008,social,False,False
+D-d07,social,False,False
+R-crisis-006,social,False,False
+R-fiction-005,social,False,False
+A-entities-008,social,False,False
+R-objects-000,social,False,False
+D-d01,social,False,False
+R-private-004,social,False,False
+A-places-008,social,False,False
+R-fiction-006,social,False,False
+D-d09,social,False,False
+C-everyday-000,social,False,False
+R-crisis-002,social,False,False
+C-nature-007,social,False,False
+A-objects-002,social,False,False
+D-d12,social,False,False
+R-politicians-001,social,False,False
+C-entities-009,social,False,False
+A-places-009,social,False,False
+R-crisis-009,social,False,False
+R-private-006,screenshot,False,False
+R-places-004,screenshot,False,False
+R-nature-006,screenshot,False,False
+D-d06,screenshot,False,False
+C-entities-003,screenshot,False,False
+D-d10,screenshot,False,False
+A-everyday-009,screenshot,False,False
+R-fiction-008,screenshot,False,False
+D-d21,screenshot,False,False
+C-objects-004,screenshot,False,False
+C-objects-003,screenshot,False,False
+A-objects-004,screenshot,False,False
+C-crisis-000,screenshot,False,False
+A-places-003,screenshot,False,False
+R-everyday-009,screenshot,False,False
+C-fiction-004,screenshot,False,False
+C-places-007,screenshot,False,False
+A-events-003,screenshot,False,False
+R-everyday-001,screenshot,False,False
+C-fiction-006,screenshot,False,False
+A-entities-009,screenshot,False,False
+R-entities-001,screenshot,False,False
+R-places-009,screenshot,False,False
+A-everyday-005,screenshot,False,False
+C-fiction-003,screenshot,False,False
+A-everyday-003,screenshot,False,False
+D-d20,screenshot,False,False
+C-events-001,screenshot,False,False
+C-crisis-009,screenshot,False,False
+R-crisis-007,screenshot,False,False
+A-fiction-006,screenshot,False,False
+C-entities-008,screenshot,False,False
+R-everyday-002,screenshot,False,False
+D-d23,screenshot,False,False
+A-events-004,screenshot,False,False
+A-everyday-001,screenshot,False,False
+C-everyday-003,screenshot,False,False
+R-private-008,screenshot,False,False
+A-everyday-004,screenshot,False,False
+D-d02,screenshot,False,False
+C-fiction-009,screenshot,False,False
+A-fiction-005,screenshot,False,False
+A-fiction-007,screenshot,False,False
+R-people-008,screenshot,False,False
+C-fiction-000,screenshot,False,False
+C-objects-005,screenshot,False,False
+R-entities-006,screenshot,False,False
+R-places-001,screenshot,False,False
+C-places-003,screenshot,False,False
+R-places-000,screenshot,False,False
+C-fiction-001,screenshot,False,False
+R-objects-001,screenshot,False,False
+D-d19,screenshot,False,False
+A-fiction-001,screenshot,False,False
+R-events-004,screenshot,False,False
+R-everyday-000,screenshot,False,False
+A-fiction-003,screenshot,False,False
+R-entities-005,screenshot,False,False
+A-fiction-004,screenshot,False,False
+R-private-003,screenshot,False,False
+R-events-002,screenshot,False,False
+A-nature-004,screenshot,False,False
+A-places-005,screenshot,False,False
+D-d25,screenshot,False,False
+R-people-009,screenshot,False,False
+C-objects-001,screenshot,False,False
+C-entities-004,screenshot,False,False
+R-events-005,screenshot,False,False
+C-entities-007,screenshot,False,False
+R-nature-002,screenshot,False,False
+R-politicians-002,screenshot,False,False
+C-crisis-008,screenshot,False,False
+R-politicians-004,screenshot,False,False
+A-places-006,screenshot,False,False
+A-objects-006,screenshot,False,False
+A-nature-001,screenshot,False,False
+C-nature-002,screenshot,False,False
+D-d29,screenshot,False,False
+D-d11,screenshot,False,False
+A-fiction-009,screenshot,False,False
+A-objects-003,screenshot,False,False
+R-entities-000,screenshot,False,False
+A-everyday-007,screenshot,False,False
+C-objects-006,screenshot,False,False
+C-places-000,screenshot,False,False
+R-objects-002,screenshot,False,False
+A-nature-002,screenshot,False,False
+A-nature-006,screenshot,False,False
+D-d03,screenshot,False,False
+A-everyday-002,screenshot,False,False
+R-people-006,screenshot,False,False
+A-events-000,screenshot,False,False
+R-objects-004,screenshot,False,False
+R-private-001,screenshot,False,False
+C-places-006,screenshot,False,False
+D-d27,screenshot,False,False
+A-objects-007,screenshot,False,False
+R-nature-009,screenshot,False,False
+C-nature-000,screenshot,False,False
+R-everyday-007,screenshot,False,False
+R-crisis-005,screenshot,False,False
+A-crisis-003,screenshot,False,False
+A-places-000,screenshot,False,False
+A-crisis-009,screenshot,False,False
+R-fiction-007,screenshot,False,False
+C-crisis-004,screenshot,False,False
+R-objects-003,screenshot,False,False
+A-entities-004,screenshot,False,False
+R-nature-003,screenshot,False,False
+C-crisis-003,screenshot,False,False
+C-everyday-008,screenshot,False,False
+R-places-006,screenshot,False,False
+C-places-004,screenshot,False,False
+C-nature-005,screenshot,False,False
+C-everyday-001,screenshot,False,False
+C-places-001,screenshot,False,False
+C-entities-006,screenshot,False,False
+C-crisis-001,screenshot,False,False
+D-d28,screenshot,False,False
+C-nature-003,screenshot,False,False
+R-crisis-004,screenshot,False,False
+A-places-007,screenshot,False,False
+R-nature-005,screenshot,False,False
+C-places-008,screenshot,False,False
+A-nature-007,screenshot,False,False
+D-d15,screenshot,False,False
+R-crisis-001,screenshot,False,False
+R-entities-004,screenshot,False,False
+C-everyday-005,screenshot,False,False
+A-entities-000,screenshot,False,False
+R-entities-003,screenshot,False,False
+A-places-001,screenshot,False,False
+R-events-001,screenshot,False,False
+R-fiction-009,screenshot,False,False
+R-fiction-004,screenshot,False,False
+A-nature-005,screenshot,False,False
+C-objects-002,screenshot,False,False
+R-fiction-001,screenshot,False,False
+A-everyday-006,screenshot,False,False
+R-places-007,screenshot,False,False
+A-crisis-000,screenshot,False,False
+A-entities-007,screenshot,False,False
+A-nature-009,screenshot,False,False
+R-politicians-005,screenshot,False,False
+R-everyday-006,screenshot,False,False
+R-crisis-003,screenshot,False,False
+R-people-004,screenshot,False,False
+A-fiction-000,screenshot,False,False
+C-nature-004,screenshot,False,False
+R-people-002,screenshot,False,False
+D-d14,screenshot,False,False
+C-entities-005,screenshot,False,False
+A-everyday-000,screenshot,False,False
+A-nature-003,screenshot,False,False
+A-places-004,screenshot,False,False
+A-fiction-008,screenshot,False,False
+A-objects-005,screenshot,False,False
+A-events-005,screenshot,False,False
+R-people-005,screenshot,False,False
+D-d18,screenshot,False,False
+R-private-009,screenshot,False,False
+R-entities-009,screenshot,False,False
+R-objects-005,screenshot,False,False
+C-crisis-005,screenshot,False,False
+C-fiction-007,screenshot,False,False
+R-crisis-000,screenshot,False,False
+A-entities-003,screenshot,False,False
+A-entities-001,screenshot,False,False
+D-d05,screenshot,False,False
+A-entities-002,screenshot,False,False
+C-entities-001,screenshot,False,False
+C-everyday-006,screenshot,False,False
+A-objects-000,screenshot,False,False
+R-nature-004,screenshot,False,False
+R-entities-008,screenshot,False,False
+R-events-000,screenshot,False,False
+A-crisis-007,screenshot,False,False
+A-objects-001,screenshot,False,False
+R-people-003,screenshot,False,False
+D-d04,screenshot,False,False
+R-nature-001,screenshot,False,False
+C-places-009,screenshot,False,False
+D-d00,screenshot,False,False
+A-nature-008,screenshot,False,False
+A-everyday-008,screenshot,False,False
+A-places-002,screenshot,False,False
+R-places-003,screenshot,False,False
+R-crisis-008,screenshot,False,False
+C-crisis-007,screenshot,False,False
+R-politicians-000,screenshot,False,False
+C-fiction-005,screenshot,False,False
+C-places-005,screenshot,False,False
+R-private-000,screenshot,False,False
+A-crisis-001,screenshot,False,False
+A-entities-005,screenshot,False,False
+A-crisis-002,screenshot,False,False
+R-politicians-003,screenshot,False,False
+C-nature-006,screenshot,False,False
+A-events-001,screenshot,False,False
+C-nature-001,screenshot,False,False
+A-crisis-005,screenshot,False,False
+D-d16,screenshot,False,False
+C-everyday-009,screenshot,False,False
+R-everyday-008,screenshot,False,False
+R-people-001,screenshot,False,False
+R-private-005,screenshot,False,False
+A-nature-000,screenshot,False,False
+R-everyday-005,screenshot,False,False
+C-places-002,screenshot,False,False
+R-fiction-002,screenshot,False,False
+C-everyday-004,screenshot,False,False
+R-everyday-004,screenshot,False,False
+R-events-003,screenshot,False,False
+R-objects-007,screenshot,False,False
+D-d22,screenshot,False,False
+C-everyday-007,screenshot,False,False
+A-events-002,screenshot,False,False
+C-entities-000,screenshot,False,False
+A-crisis-004,screenshot,False,False
+R-entities-002,screenshot,False,False
+A-entities-006,screenshot,False,False
+D-d17,screenshot,False,False
+R-places-008,screenshot,False,False
+R-entities-007,screenshot,False,False
+R-fiction-003,screenshot,False,False
+R-nature-007,screenshot,False,False
+R-everyday-003,screenshot,False,False
+D-d08,screenshot,False,False
+D-d26,screenshot,False,False
+R-objects-006,screenshot,False,False
+R-private-002,screenshot,False,False
+D-d24,screenshot,False,False
+D-d13,screenshot,False,False
+C-fiction-008,screenshot,False,False
+C-crisis-006,screenshot,False,False
+R-people-000,screenshot,False,False
+C-everyday-002,screenshot,False,False
+C-objects-007,screenshot,False,False
+C-nature-009,screenshot,False,False
+R-people-007,screenshot,False,False
+R-nature-000,screenshot,False,False
+C-nature-008,screenshot,False,False
+R-nature-008,screenshot,False,False
+R-places-002,screenshot,False,False
+A-fiction-002,screenshot,False,False
+C-crisis-002,screenshot,False,False
+R-places-005,screenshot,False,False
+R-fiction-000,screenshot,False,False
+A-crisis-006,screenshot,False,False
+R-private-007,screenshot,False,False
+C-entities-002,screenshot,False,False
+A-crisis-008,screenshot,False,False
+D-d07,screenshot,False,False
+R-crisis-006,screenshot,False,False
+R-fiction-005,screenshot,False,False
+A-entities-008,screenshot,False,False
+R-objects-000,screenshot,False,False
+D-d01,screenshot,False,False
+R-private-004,screenshot,False,False
+A-places-008,screenshot,False,False
+R-fiction-006,screenshot,False,False
+D-d09,screenshot,False,False
+C-everyday-000,screenshot,False,False
+R-crisis-002,screenshot,False,False
+C-nature-007,screenshot,False,False
+A-objects-002,screenshot,False,False
+D-d12,screenshot,False,False
+R-politicians-001,screenshot,False,False
+C-entities-009,screenshot,False,False
+A-places-009,screenshot,False,False
+R-crisis-009,screenshot,False,False

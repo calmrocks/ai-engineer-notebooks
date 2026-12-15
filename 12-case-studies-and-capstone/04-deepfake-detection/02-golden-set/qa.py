@@ -12,6 +12,7 @@ Exits 1 if anything fails. Needs Pillow and numpy; the face check also needs "op
 import csv, hashlib, io, json, os, re, sys
 import numpy as np
 from PIL import Image, ImageChops, ImageFilter, ImageOps
+import make_platform
 from prompts import HERE, NO_FAKES
 
 PERSON_CATEGORIES = {"people", "politicians"}
@@ -204,6 +205,7 @@ def check_platform():
     want |= {f[:-4] for m in "ACD" if os.path.isdir(os.path.join(HERE, "fake", m)) for f in os.listdir(os.path.join(HERE, "fake", m))}
     missing = [(i, "no copies") for i in sorted(want - ids)] + [(i, "copies of an image no longer in the set") for i in sorted(ids - want)]
     missing += [(i, "not all three versions") for i in sorted(ids) if sum(r["id"] == i for r in rows) != 3]
+    shapes = {s for a in make_platform.SHAPES for s in ((1024, round(1024 / a)), (round(1024 / a), 1024))}
     sizes, meta, quality = [], [], []
     for r in rows:
         f = os.path.join(HERE, r["file"])
@@ -215,7 +217,7 @@ def check_platform():
             missing.append((r["id"], f"{r['file']} changed since make_platform.py"))
         im = Image.open(io.BytesIO(raw))
         want_size = (828, 1792) if r["version"] == "screenshot" else None
-        if (want_size and im.size != want_size) or (not want_size and max(im.size) != 1024):
+        if (want_size and im.size != want_size) or (not want_size and im.size not in shapes):
             sizes.append((r["id"], f"{r['version']} is {im.width}x{im.height}"))
         if len(im.getexif()) or "icc_profile" in im.info or b"c2pa" in raw or b"<x:xmpmeta" in raw:
             meta.append((r["id"], f"{r['version']} carries metadata"))
@@ -223,7 +225,7 @@ def check_platform():
             quality.append((r["id"], f"{r['version']} looks like q{jpeg_quality(im)}"))
     n = len(ids)
     report("platform", "platform.complete", missing, ok=f"{n} images x 3 versions, every hash matches")
-    report("platform", "platform.size", sizes, ok="long side 1024; screenshots 828x1792")
+    report("platform", "platform.size", sizes, ok="long side 1024 in a standard shape; screenshots 828x1792")
     report("platform", "platform.metadata", meta, ok="no EXIF, ICC, XMP or C2PA in any copy")
     report("platform", "platform.jpeg_quality", quality, ok="original q95, social q70")
     labels = {}
@@ -231,10 +233,11 @@ def check_platform():
         if r["version"] == "original":
             labels.setdefault((r["category"], r["label"]), 0)
             labels[(r["category"], r["label"])] += 1
-    unchecked = sum(r["labels_checked"] == "False" for r in rows if r["version"] == "original")
+    unchecked = [(r["id"], "not in fake_labels.csv") for r in rows if r["version"] == "original" and r["labels_checked"] == "False"]
+    report("platform", "labels.reviewed", unchecked, ok="every fake's real_entity and fiction set in review (fake_labels.csv)")
     results.append(("platform", "balance", "INFO", "real / fake per category: " + ", ".join(
         f"{c} {labels.get((c, 'real'), 0)}/{labels.get((c, 'fake'), 0)}" for c in sorted({c for c, _ in labels}))
-        + f"; {unchecked} fakes still carry their photo's labels (review sets them)", []))
+        + f"; fiction among fakes: {sum(r['fiction'] == 'True' for r in rows if r['version'] == 'original' and r['label'] == 'fake')}", []))
 
 
 # ----------------------------------------------------------------

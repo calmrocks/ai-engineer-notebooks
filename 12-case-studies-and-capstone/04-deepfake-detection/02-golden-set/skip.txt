@@ -1,3 +1,8 @@
 # photos (real/...) or single fakes (A-, C-, D- ids) left out of generation, one per line, then the reason
 C-objects-000  Venus de Milo edit: blocked by OpenAI moderation twice (safety_violations=[sexual]); dropped
 C-events-005   the photo is a close portrait of a real, identifiable person: no paired edit of a real person (and the edit changed 0.07%)
+C-events-002   the photo is a close portrait of a real man: no paired edit of a real person (dropped before v0.1 was frozen)
+C-events-004   the photo is of a real young man holding a flag: no paired edit of a real person (dropped before v0.1 was frozen)
+C-events-000   the photo is a close portrait of a real, identifiable person: no paired edit of a real person (missed in v0.1)
+C-events-003   the photo is a close portrait of a real, identifiable person: no paired edit of a real person (missed in v0.1)
+C-fiction-002  the photo is a close portrait of a real, identifiable person: no paired edit of a real person (missed in v0.1)

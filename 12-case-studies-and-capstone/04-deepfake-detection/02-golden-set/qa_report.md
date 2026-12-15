@@ -8,19 +8,20 @@ Steps: real, prompts, generate, platform. Written by `qa.py`; overrides in `qa_o
 | real | `real.duplicates` | PASS | no close pairs among 100 photos (dHash, <= 8 bits) |
 | real | `real.shows_source` | REVIEW | 28 of 28 hits open |
 | prompts | `prompts.no_names` | PASS | none of 10 names in 230 prompts |
-| generate | `generate.complete` | PASS | all 176 fakes made |
+| generate | `generate.complete` | PASS | all 171 fakes made |
 | generate | `generate.opens` | PASS | every fake opens, 0.8-1.7 MP, not one colour |
 | generate | `generate.aspect` | PASS | every fake within 3% of the aspect ratio asked for |
 | generate | `generate.black_blocks` | PASS | 0 of 1 hits open |
 | generate | `generate.raw_marks` | PASS | every A and D raw file has C2PA and the IPTC AI term |
 | generate | `generate.faces` | REVIEW | 47 of 47 hits open |
-| generate | `edit.changed` | PASS | every edit changed 0.3-50% of the frame (median 9.2%) |
+| generate | `edit.changed` | PASS | every edit changed 0.3-50% of the frame (median 10.7%) |
 | generate | `generate.subject` | SKIP | is the subject there (A)? set by hand in review, with real_entity |
-| platform | `platform.complete` | PASS | 276 images x 3 versions, every hash matches |
-| platform | `platform.size` | PASS | long side 1024; screenshots 828x1792 |
+| platform | `platform.complete` | PASS | 271 images x 3 versions, every hash matches |
+| platform | `platform.size` | PASS | long side 1024 in a standard shape; screenshots 828x1792 |
 | platform | `platform.metadata` | PASS | no EXIF, ICC, XMP or C2PA in any copy |
 | platform | `platform.jpeg_quality` | PASS | original q95, social q70 |
-| platform | `balance` | INFO | real / fake per category: crisis 10/20, entities 10/26, events 6/15, everyday 10/20, fiction 10/20, nature 10/20, objects 8/20, people 10/0, places 10/35, politicians 6/0, private 10/0; 176 fakes still carry their photo's labels (review sets them) |
+| platform | `labels.reviewed` | PASS | every fake's real_entity and fiction set in review (fake_labels.csv) |
+| platform | `balance` | INFO | real / fake per category: crisis 10/20, entities 10/26, events 6/11, everyday 10/20, fiction 10/19, nature 10/20, objects 8/20, people 10/0, places 10/35, politicians 6/0, private 10/0; fiction among fakes: 26 |
 
 ## real.shows_source: REVIEW
 
