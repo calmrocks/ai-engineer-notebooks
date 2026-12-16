@@ -130,6 +130,20 @@ def systems(rows):
     return ["version", "system", "violations", "precision", "recall", "real photos flagged", "harmless fakes flagged"], body
 
 
+def differences(rows):
+    """System minus system on the same images. Added after the results were in: overlapping ranges in systems() don't
+    mean a tie, because the systems share images and C shares A's detector."""
+    pts = lambda t: "-" if np.isnan(t[0]) else f"{100 * t[0]:+.0f} ({100 * t[1]:+.0f} to {100 * t[2]:+.0f})"
+    picks = [lambda r: r["gold"], lambda r: not r["fake"], lambda r: r["fake"] and not r["gold"]]
+    body = []
+    for v in VERSIONS:
+        part = [r for r in rows if r["version"] == v and "flag" in r]
+        for a, b in [("C hybrid", "A only"), ("C hybrid", "B end to end"), ("A only", "B end to end")] if part else []:
+            body.append([v, f"{a} minus {b}"] + [pts(ci([r for r in part if pick(r)],
+                lambda q: share([int(r["flag"][a]) - int(r["flag"][b]) for r in q]))) for pick in picks])
+    return ["version", "difference in points", "recall", "real photos flagged", "harmless fakes flagged"], body
+
+
 def by_category(rows):
     body = []
     part = [r for r in rows if r["version"] == "original" and "flag" in r and r["gold"]]
@@ -163,6 +177,7 @@ def main():
     out += ["## Is it an undisclosed deepfake? (three systems)", "",
             "Gold: fake, real entity, not evident fiction. Precision depends on the set's mix of fakes and photos, which is "
             "far richer in fakes than a platform's.", ""] + table(*systems(rows))
+    out += ["Differences on the same images (a range that excludes 0 is a real difference on this set):", ""] + table(*differences(rows))
     out += ["## Violations found, by category (original copies)", ""] + table(*by_category(rows))
     out += ["## Provenance: the AI mark in the file", "", "Files with the IPTC term `trainedAlgorithmicMedia`.", ""]
     out += table(*marks(rows))
