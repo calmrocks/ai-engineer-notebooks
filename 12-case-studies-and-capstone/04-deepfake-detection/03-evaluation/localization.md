@@ -30,3 +30,42 @@ if this image is real, full synthetic, or tampered image? Please mask the tamper
 
 On original copies, C AUC whose 95% range lies above 0.5, with false alarms on real photos no higher than
 OpenFake's 5% range allows (up to 10%). Anything else is reported as found, without moving the thresholds.
+
+## Results: TruFor (added after scoring, thresholds unchanged)
+
+All 813 copies scored (`scores_trufor.csv`; rerun the tables with `python localization_report.py`). OpenFake is
+shown for comparison. By the criterion above, **TruFor is not an improvement**: its C AUC on originals is 0.44
+(0.38-0.49), the whole range below 0.5.
+
+| version | model | AUC | false alarms | caught A | caught C | caught D |
+|---|---|---|---|---|---|---|
+| original | TruFor | 0.40 (0.35-0.45) | 8% (3%-13%) | 3% (0%-7%) | 4% (0%-10%) | 7% (0%-17%) |
+| original | OpenFake SwinV2 | 0.76 (0.72-0.79) | 5% (1%-10%) | 65% (54%-76%) | 4% (0%-10%) | 50% (33%-67%) |
+| social | TruFor | 0.44 (0.38-0.49) | 10% (5%-16%) | 12% (5%-20%) | 10% (3%-18%) | 13% (3%-27%) |
+| social | OpenFake SwinV2 | 0.69 (0.65-0.73) | 10% (5%-16%) | 53% (42%-64%) | 9% (3%-16%) | 30% (13%-47%) |
+| screenshot | TruFor | 0.48 (0.44-0.53) | 13% (7%-20%) | 11% (4%-19%) | 9% (3%-16%) | 3% (0%-10%) |
+| screenshot | OpenFake SwinV2 | 0.66 (0.61-0.70) | 8% (3%-13%) | 32% (22%-43%) | 9% (3%-16%) | 27% (10%-43%) |
+
+AUC against the real photos, by method:
+
+| version | model | A | C | D |
+|---|---|---|---|---|
+| original | TruFor | 0.38 (0.32-0.45) | 0.44 (0.38-0.49) | 0.37 (0.27-0.48) |
+| original | OpenFake SwinV2 | 0.93 (0.89-0.96) | 0.50 (0.45-0.55) | 0.91 (0.86-0.96) |
+| social | TruFor | 0.40 (0.32-0.47) | 0.46 (0.40-0.51) | 0.49 (0.38-0.61) |
+| social | OpenFake SwinV2 | 0.81 (0.75-0.87) | 0.55 (0.50-0.60) | 0.70 (0.59-0.80) |
+| screenshot | TruFor | 0.50 (0.44-0.55) | 0.46 (0.41-0.51) | 0.48 (0.36-0.60) |
+| screenshot | OpenFake SwinV2 | 0.77 (0.70-0.83) | 0.51 (0.47-0.56) | 0.71 (0.61-0.81) |
+
+Localization, C originals (TruFor map at 0.5):
+
+| C edits | true edited area (median) | TruFor area flagged (median) | pixel F1 (mean) | IoU (mean) | any overlap |
+|---|---|---|---|---|---|
+| 67 | 20% | 2% | 0.09 | 0.05 | 96% |
+
+- Below 0.5 on originals for every method: real photos score higher than fakes. A likely reason, not tested here:
+  TruFor looks for breaks in camera and compression traces, and our real photos are camera JPEGs, while the fakes
+  come out of a generator with no such history to break.
+- Its maps almost always touch the edited region but cover little of it (F1 0.09). The reference mask is loose:
+  the median "edited" area is 20% of the image, more than a local edit, so the edit model likely changed the whole
+  image slightly. Treat the localization numbers as rough.
