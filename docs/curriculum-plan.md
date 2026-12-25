@@ -533,6 +533,16 @@ Swift, Musk or Biden fakes; captions are prompts, not contents (row 7419 asks
 for Adele and shows a picnic without her). Locally A_openfake scored Adele
 only 0.56; A_clip scored all seven fakes 1.00 and A_cnn 0.00.
 
+## Case A fix and token caps (2026-12-24)
+
+- **Case A, Phase 8 fixed.** The old migration kept every article id, so retrieval
+  never changed and re-indexing couldn't explain the recovery. Articles now merge
+  into new pages with stubs at the old ids.
+- **Token caps.** The default gpt-oss models are reasoning models, and hidden
+  reasoning counts toward `max_tokens`. Caps of 2-120 returned *empty* text in 00,
+  01/00, 03/02 (the reranker scored every passage 0), 06, 07, 08/01, 08/02 and
+  case A. Raised to 500. **Rule: never set a tiny cap to force a short answer.**
+
 ## Standing caveats
 
 - **Executed end to end in Colab (as of 2026-10).** All notebooks have been run
