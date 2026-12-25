@@ -141,6 +141,7 @@ appendix, the same pattern as the section-06 LoRA appendix.
 | Notebook | What you'll learn |
 |---|---|
 | [Designing an inference service](10-ml-system-design/01-designing-an-inference-service.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/10-ml-system-design/01-designing-an-inference-service.ipynb) | Concept: the ML system design interview, worked end to end: QPS/VRAM/latency/cost estimation, replica scaling, queueing, caching, and the SLA trade-offs, on a realistic LLM-serving prompt |
+| [Designing an agent for a business](10-ml-system-design/02-designing-an-agent.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/10-ml-system-design/02-designing-an-agent.ipynb) | Concept: the "design an agent for this company" round, worked end to end: scoping, a version 1 with depth, sorting actions by risk, permissions, rollout, and the follow-ups |
 
 ### 11 — Customer craft (the FDE differentiator)
 
