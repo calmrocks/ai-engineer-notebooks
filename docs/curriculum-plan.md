@@ -533,8 +533,13 @@ Swift, Musk or Biden fakes; captions are prompts, not contents (row 7419 asks
 for Adele and shows a picnic without her). Locally A_openfake scored Adele
 only 0.56; A_clip scored all seven fakes 1.00 and A_cnn 0.00.
 
-## Case A fix and token caps (2026-12-24)
+## Case study E and token caps (2026-12-24)
 
+- **Case E added** (`12-case-studies-and-capstone/05-returns-agent.ipynb`), prompted
+  by FDE interview reports: the most common design question is an agent that takes
+  real actions, and the repo had no worked example. New here: idempotency keys,
+  approval as pause/save/resume (05/03 has only a callback gate), and scoring final
+  state as *safe* vs *finished*. Single agent, so decision #3 stands.
 - **Case A, Phase 8 fixed.** The old migration kept every article id, so retrieval
   never changed and re-indexing couldn't explain the recovery. Articles now merge
   into new pages with stubs at the old ids.

@@ -26,11 +26,12 @@ evals, agents, adaptation, serving) using raw APIs, not frameworks.
   can't host, LoRA fine-tuning (06) and self-hosted serving (09), are
   concept-first with optional, fenced Colab-GPU appendices that were **verified on
   a real Colab T4**.
-- **Real case studies, not toy demos.** Four end-to-end
+- **Real case studies, not toy demos.** Five end-to-end
   [case studies](12-case-studies-and-capstone/) show the skills combined under
   real constraints: a support assistant *debugged in production*, a
-  pipeline-vs-agent cost showdown, a red-team robustness benchmark, and a
-  deepfake-compliance test system comparing a detector, a VLM, and a hybrid.
+  pipeline-vs-agent cost showdown, a red-team robustness benchmark, a
+  deepfake-compliance test system comparing a detector, a VLM, and a hybrid, and
+  a returns agent that issues refunds under a policy, with human approval.
 - **OpenAI-compatible throughout**, so every pattern transfers directly to OpenAI
   and (with small changes) Anthropic. Swap the base URL and the skills carry over.
 
@@ -157,6 +158,7 @@ deployed repo you build yourself. ([Section overview](12-case-studies-and-capsto
 | [Case study B — Contract extraction: pipeline vs agent](12-case-studies-and-capstone/02-contract-extraction-pipeline-vs-agent.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/02-contract-extraction-pipeline-vs-agent.ipynb) | The judgment call interviewers love: build the *same* extraction task as both an agent and a pipeline, then prove with accuracy + token cost that the pipeline wins when the steps are known |
 | [Case study C — Red-team robustness benchmark](12-case-studies-and-capstone/03-red-team-robustness-benchmark.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/03-red-team-robustness-benchmark.ipynb) | A different *kind* of system, a harness that evaluates a model instead of serving one: an attacker→target→judge (PAIR) loop that measures attack success rate, composing the agent loop, LLM-judge, security, and evals |
 | [Case study D — Deepfake detection for EU AI Act Art. 50(4)](12-case-studies-and-capstone/04-deepfake-detection/01-walkthrough.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/04-deepfake-detection/01-walkthrough.ipynb) | Compares three designs for flagging *undisclosed* deepfakes: an off-the-shelf detector (SwinV2 and CLIP trained on recent generators vs the classic 2020 CNNDetection ResNet-50), a VLM end to end, and a hybrid that adds a provenance check, on hand-picked cases and then on any image URL you give it. Shows why "is it AI-generated" and "does it break Art. 50(4)" need different tools |
+| [Case study E — A returns agent that moves real money](12-case-studies-and-capstone/05-returns-agent.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/05-returns-agent.ipynb) | An agent that issues refunds, with everything that protects money kept in code: ownership checks, a policy function, retries that can't pay twice, and approvals that pause a run and resume it later. Graded on what changed in the shop, not on what the model said |
 
 **Capstone:** [the brief](12-case-studies-and-capstone/CAPSTONE.md) for the deployed
 project that goes on your resume, a real repo with a serving component and an
