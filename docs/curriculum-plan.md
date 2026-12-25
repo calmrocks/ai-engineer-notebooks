@@ -548,6 +548,28 @@ only 0.56; A_clip scored all seven fakes 1.00 and A_cnn 0.00.
   01/00, 03/02 (the reranker scored every passage 0), 06, 07, 08/01, 08/02 and
   case A. Raised to 500. **Rule: never set a tiny cap to force a short answer.**
 
+## Interview-gap additions (2026-12-24)
+
+Chosen by comparing the repo with about 25 FDE interview reports:
+
+- **04/04 can-you-trust-the-number**: ranges, paired flips, calibration, test-set
+  drift. numpy only, seeded, no API key.
+- **05/07-debug-lab**: a folder, not a notebook, because the round is about reading
+  a codebase. Scripted model, standard library only. The starter must fail all six
+  `BugReports` tests; `LAB=solution` must pass everything.
+- **10/02 designing-an-agent**: concept notebook that uses case E as its proof.
+- **11/02 role-plays-and-stories**: simulated customers with hidden facts and a
+  model-judged debrief.
+- **01/00 few-shot example replaced.** The old ticket relied on the model guessing
+  the convention, and gpt-oss-20b answered BILLING with and without examples. The
+  labels are now arbitrary team names, so only the examples can explain them.
+
+Left out on purpose: LeetCode, a voice module, and a per-company question bank.
+
+**Not yet run on the default gpt-oss-120b** (daily quota used up): case E, the raised
+token caps, the new few-shot example, and 11/02. They ran on gpt-oss-20b and/or
+qwen3.8-27b.
+
 ## Standing caveats
 
 - **Executed end to end in Colab (as of 2026-10).** All notebooks have been run

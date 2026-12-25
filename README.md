@@ -148,6 +148,7 @@ appendix, the same pattern as the section-06 LoRA appendix.
 | Notebook | What you'll learn |
 |---|---|
 | [Scoping & discovery](11-customer-craft/01-scoping-and-discovery.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/11-customer-craft/01-scoping-and-discovery.ipynb) | Turn a vague customer ask into a scoped, evaluable system: discovery questions, a one-page scoping doc, the demo discipline: the customer-scenario interview round most engineers can't evidence |
+| [Customer role-plays & stories](11-customer-craft/02-role-plays-and-stories.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/11-customer-craft/02-role-plays-and-stories.ipynb) | Practice with a simulated customer who holds facts back ("20% of the answers are wrong"; a CEO who wants a proposal), then prepare the three customer stories interviewers ask for |
 
 ### 12 — Case Studies & Capstone
 
