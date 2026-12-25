@@ -1,5 +1,7 @@
 # AI Engineer Notebooks
 
+**English** | [简体中文](README.zh-CN.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb)
 [![GitHub stars](https://img.shields.io/github/stars/calmrocks/ai-engineer-notebooks?style=social)](https://github.com/calmrocks/ai-engineer-notebooks/stargazers)
@@ -11,6 +13,11 @@ and a red-team benchmark.**
 Runnable Colab notebooks for the **AI Engineer / Forward Deployed Engineer (FDE)**
 skill set. You build working systems on top of foundation models (model APIs, RAG,
 evals, agents, adaptation, serving) using raw APIs, not frameworks.
+
+**Featured in** KDnuggets, [5 Free Courses to Learn AI Engineering](https://www.kdnuggets.com/5-free-courses-to-learn-ai-engineering),
+and [AlphaSignal](https://alphasignal.ai/news/free-open-source-curriculum-teaches-engineers-to-ship-real-ai-agent-systems).
+
+**Start here:** [pick a path by goal](#pick-a-path) · [full learning order](#learning-order) · [setup](#setup)
 
 ### What makes this different
 
@@ -45,9 +52,23 @@ Backend or full-stack engineers moving into AI Engineer, FDE, Applied AI,
 or Solutions Engineer (AI) roles. Different titles, largely the same job.
 You can ship production code; you want the applied-model layer on top.
 
+## Pick a path
+
+Short on time? Start from your goal. New to LLM APIs? Take the full
+[learning order](#learning-order) instead. Do the [setup](#setup) first: most
+notebooks need the free API key.
+
+| Your goal | Path |
+|---|---|
+| **Understand agents** | [Tool calling](01-model-apis/02-tool-calling.ipynb) → [Agent loop from scratch](05-agents/01-agent-loop-from-scratch.ipynb) → [Tool design](05-agents/02-tool-design.ipynb) → [Guardrails & budgets](05-agents/03-guardrails-and-budgets.ipynb) → [Case study E: returns agent](12-case-studies-and-capstone/05-returns-agent.ipynb) |
+| **Build RAG that works** | [What is RAG?](03-rag/00-what-is-rag.ipynb) → [Embeddings & retrieval](03-rag/01-embeddings-retrieval.ipynb) → [Hybrid & reranking](03-rag/02-hybrid-and-reranking.ipynb) → [Chunking](03-rag/03-chunking.ipynb) → [Why RAG fails](03-rag/04-why-rag-fails.ipynb) → [Golden sets](04-evals/01-golden-sets.ipynb) |
+| **Learn evals** | [Measuring outputs](02-evals-basics/01-measuring-outputs.ipynb) → [Golden sets](04-evals/01-golden-sets.ipynb) → [LLM as judge](04-evals/02-llm-as-judge.ipynb) → [Regression evals](04-evals/03-regression-evals.ipynb) → [Can you trust the number?](04-evals/04-can-you-trust-the-number.ipynb) |
+| **Prepare for interviews** | [Debug lab](05-agents/07-debug-lab/) → [Designing an agent for a business](10-ml-system-design/02-designing-an-agent.ipynb) → [Designing an inference service](10-ml-system-design/01-designing-an-inference-service.ipynb) → [Scoping & discovery](11-customer-craft/01-scoping-and-discovery.ipynb) → [Customer role-plays & stories](11-customer-craft/02-role-plays-and-stories.ipynb) |
+| **Serve models on GPUs** | [Serving frameworks](09-serving-inference/01-serving-frameworks.ipynb) → [Inference performance](09-serving-inference/02-inference-performance.ipynb) → [GPU capacity math](09-serving-inference/03-gpu-capacity-math.ipynb) → [Monitoring inference](09-serving-inference/04-monitoring-inference.ipynb) |
+
 ## Learning order
 
-Work top to bottom. Each notebook is self-contained (installs its own
+For the full track, work top to bottom. Each notebook is self-contained (installs its own
 dependencies, reads API keys from Colab secrets) and ends with exercises.
 
 ### 00 — Setup
