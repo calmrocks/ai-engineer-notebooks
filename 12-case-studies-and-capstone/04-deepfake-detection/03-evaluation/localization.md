@@ -31,6 +31,17 @@ if this image is real, full synthetic, or tampered image? Please mask the tamper
 On original copies, C AUC whose 95% range lies above 0.5, with false alarms on real photos no higher than
 OpenFake's 5% range allows (up to 10%). Anything else is reported as found, without moving the thresholds.
 
+## Change to the SIDA plan (2026-12-25, before any SIDA score was seen)
+
+The plan reads the class at the last [CLS] token SIDA writes. The public SIDA-7B doesn't write one: on the three real
+photos tried, it answered in the style of its base model LISA ("Sure, it is [SEG].") and gave no class, a problem
+[also reported in its repository](https://github.com/hzlsaber/SIDA/issues/16). So the class is now read the way SIDA's
+own training and validation code reads it: the answer, [CLS] included, is part of the input, and the same head is
+applied just before [CLS]. The question, the scores, the flag rule and the improvement criterion are unchanged.
+
+One check is added before the golden set is scored: 60 images from SIDA's own validation set (20 per class). If fewer
+than 48 are classified correctly, SIDA is reported as not reproducible here, not scored as a detector.
+
 ## Results: TruFor (added after scoring, thresholds unchanged)
 
 All 813 copies scored (`scores_trufor.csv`; rerun the tables with `python localization_report.py`). OpenFake is
