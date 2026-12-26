@@ -4,9 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb)
-[![GitHub stars](https://img.shields.io/github/stars/calmrocks/ai-engineer-notebooks?style=social)](https://github.com/calmrocks/ai-engineer-notebooks/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/calmrocks/ai-engineer-notebooks?style=social)](https://github.com/calmrocks/ai-engineer-notebooks)
 
-**不用框架，用免费 API，从提示词一路学到 RAG、评估、agent、推理服务和微调。**
+**免费的 AI Engineering 实战课程：不用 LangChain 等框架，用原生 API 从零写出 RAG、agent 和评估，再到推理服务和微调。**
 
 这是一套可以直接在 Colab 里运行的 notebook，面向想转 **AI Engineer / Forward Deployed
 Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了，这里补上大模型应用这一层。
@@ -28,6 +28,10 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 1. 在 [console.groq.com](https://console.groq.com/) 申请免费的 API key。
 2. 打开 Colab，点左侧栏的钥匙图标，添加名为 `GROQ_API_KEY` 的 secret，并允许 notebook 访问。
 3. 点下面任意一个 Colab 链接，从上往下运行。
+
+**免费额度：** 每个模型每分钟 10 次、每天 100 次请求，另有每分钟 8,000、每天 200,000 token 的上限
+（2026 年 12 月查询，以 [Groq 官方说明](https://console.groq.com/docs/rate-limits)为准）。遇到 `429` 就等一会儿，或换一个模型：
+`setup(model="openai/gpt-oss-20b")`。案例 B 默认至少要 180 次请求，用免费额度时请把 `REPEATS` 设为 1。
 
 本地运行：先执行 `pip install -r requirements.txt && pip install -e .`，再设置环境变量
 `GROQ_API_KEY`，然后用 Jupyter 打开。
@@ -163,3 +167,7 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 ## 参与贡献
 
 欢迎提 issue 和 PR，请先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 许可
+
+[MIT](LICENSE)。案例 D 的数据集[另有许可](12-case-studies-and-capstone/04-deepfake-detection/README.md#data-and-licenses)。

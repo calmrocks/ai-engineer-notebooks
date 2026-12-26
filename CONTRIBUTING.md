@@ -29,7 +29,10 @@ point is to understand the layer under the frameworks. See the
   client, MODEL = setup()`. No hidden state between notebooks.
 - **Runs on the free Groq API**; GPU-only topics (LoRA, self-hosted serving) are
   concept-first with an optional, clearly fenced Colab-GPU appendix.
-- **Ends with exercises.** Callouts follow the emoji-blockquote convention in
+- **Opens with what the reader gets**: a title that makes sense on its own, then a
+  **Goal**, a short **You'll learn to** list, and a **You need** line (API key, GPU,
+  and the notebooks it builds on).
+- **Ends with exercises**, then a **Next** link. Callouts follow the emoji-blockquote convention in
   [docs/theming.md](docs/theming.md).
 
 If you're opening a PR, keep the diff focused and mention which notebook(s) you

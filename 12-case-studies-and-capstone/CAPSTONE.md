@@ -40,7 +40,7 @@ A mainstream, resume-legible stack (pick what your project needs, not all of it)
 | Layer | Reach for | Taught in |
 |---|---|---|
 | **RAG / orchestration** | LangChain, LlamaIndex, or LangGraph | 03 (+ bridge), 05 |
-| **Serving / inference** | vLLM or TGI (self-host); a managed API to start | 09/01 |
+| **Serving / inference** | vLLM (self-host); a managed API to start | 09/01 |
 | **Inference performance** | continuous batching, quantization, KV-cache sizing | 09/02 |
 | **Fine-tuning (if it earns it)** | LoRA / QLoRA via PEFT | 06 |
 | **Experiment tracking & registry** | MLflow: track every eval run, register the shipped model | 08/03 |
