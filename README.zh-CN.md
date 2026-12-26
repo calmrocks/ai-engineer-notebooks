@@ -62,7 +62,7 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 |---|---|
 | [提示词基础](01-model-apis/00-prompting-basics.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/00-prompting-basics.ipynb) | 清晰指令、few-shot、输出格式、分步推理，每一项都用数字看效果 |
 | [结构化输出](01-model-apis/01-structured-output.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/01-structured-output.ipynb) | 让模型稳定输出 JSON，以及它会在哪里出错 |
-| [工具调用](01-model-apis/02-tool-calling.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/02-tool-calling.ipynb) | 完整的 function/tool calling 流程，包括出错时的处理 |
+| [工具调用](01-model-apis/02-tool-calling.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/02-tool-calling.ipynb) | 工具调用（function calling）的完整流程，包括出错时的处理 |
 | [流式输出](01-model-apis/03-streaming.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/03-streaming.ipynb) | 流式响应，以及前端需要什么 |
 | [上下文与缓存](01-model-apis/04-context-and-caching.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/04-context-and-caching.ipynb) | 上下文窗口预算、prompt caching、批量与实时的价格差异 |
 
@@ -74,6 +74,8 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 
 ### 03 RAG
 
+本节概览（英文）：[RAG from scratch in Python](03-rag/README.md)
+
 | Notebook | 内容 |
 |---|---|
 | [什么是 RAG](03-rag/00-what-is-rag.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/03-rag/00-what-is-rag.ipynb) | 检索 → 增强 → 生成，附 15 行可运行的 demo |
@@ -84,6 +86,8 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 
 ### 04 评估进阶
 
+本节概览（英文）：[LLM evaluation from scratch in Python](04-evals/README.md)
+
 | Notebook | 内容 |
 |---|---|
 | [黄金测试集](04-evals/01-golden-sets.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/01-golden-sets.ipynb) | 为第 03 节的 RAG 系统建立测试集 |
@@ -92,6 +96,8 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 | [这个分数可信吗](04-evals/04-can-you-trust-the-number.ipynb) · [Colab](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/04-can-you-trust-the-number.ipynb) | 小样本的误差范围、两个版本怎么比、过期的测试集。不需要 API key |
 
 ### 05 Agent
+
+本节概览（英文）：[AI agents from scratch in Python](05-agents/README.md)
 
 | Notebook | 内容 |
 |---|---|
