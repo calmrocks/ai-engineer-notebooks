@@ -45,4 +45,4 @@ steps an agent takes. [Observability & LLMOps](../08-operations/01-observability
 covers tracing and measuring a system in production.
 
 For the written guide to this topic, read
-[Measure Before You Tune](https://www.calm.rocks/resources/prepare-interview/ai-engineering/evals-framework/).
+[Measure Before You Tune](https://www.calm.rocks/resources/prepare-interview/ai-engineering/evals-framework/?utm_source=github&utm_medium=readme).

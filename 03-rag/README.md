@@ -50,4 +50,4 @@ with a golden set, an LLM judge, and regression checks. To decide between RAG, p
 fine-tuning, see [Fine-tune vs RAG vs prompt](../06-adaptation/01-fine-tune-vs-rag-vs-prompt.ipynb).
 
 For the written guide to this topic, read
-[Build RAG from Scratch in Python](https://www.calm.rocks/resources/rag-from-scratch/).
+[Build RAG from Scratch in Python](https://www.calm.rocks/resources/rag-from-scratch/?utm_source=github&utm_medium=readme).

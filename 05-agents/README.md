@@ -46,4 +46,4 @@ covers what can go wrong when an agent reads text you don't control. Then
 an agent that issues refunds under a policy, with human approval.
 
 For the written guide to this topic, read
-[Build AI Agents from Scratch in Python](https://www.calm.rocks/resources/ai-agents-from-scratch/).
+[Build AI Agents from Scratch in Python](https://www.calm.rocks/resources/ai-agents-from-scratch/?utm_source=github&utm_medium=readme).

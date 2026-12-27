@@ -53,7 +53,7 @@ You don't need a machine learning background or a GPU.
   small changes, Anthropic.
 
 These notebooks are the hands-on companion to
-[Plan: Transitioning to Forward Deployed Engineer / AI Engineer](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer/),
+[Plan: Transitioning to Forward Deployed Engineer / AI Engineer](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer/?utm_source=github&utm_medium=readme),
 which explains what to learn and why.
 
 ## Quick start
@@ -275,10 +275,10 @@ the library is the subject, or where writing it yourself would teach something e
 
 ## Related reading
 
-- [Plan: Transitioning to FDE / AI Engineer](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer/) is the roadmap these notebooks implement
-- [Guide: Building a Real LLM Project for Your Resume](https://www.calm.rocks/resources/career-development/real-llm-project/) sets the capstone's requirements bar
-- [Walkthrough: Designing a RAG System](https://www.calm.rocks/resources/prepare-interview/system-design/rag-system-walkthrough/) covers the systems view of section 03
-- [Walkthrough: Designing an AI Agent Orchestration System](https://www.calm.rocks/resources/prepare-interview/system-design/agent-orchestration-walkthrough/) covers the systems view of section 05
+- [Plan: Transitioning to FDE / AI Engineer](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer/?utm_source=github&utm_medium=readme) is the roadmap these notebooks implement
+- [Guide: Building a Real LLM Project for Your Resume](https://www.calm.rocks/resources/career-development/real-llm-project/?utm_source=github&utm_medium=readme) sets the capstone's requirements bar
+- [Walkthrough: Designing a RAG System](https://www.calm.rocks/resources/prepare-interview/system-design/rag-system-walkthrough/?utm_source=github&utm_medium=readme) covers the systems view of section 03
+- [Walkthrough: Designing an AI Agent Orchestration System](https://www.calm.rocks/resources/prepare-interview/system-design/agent-orchestration-walkthrough/?utm_source=github&utm_medium=readme) covers the systems view of section 05
 - [Best practices and anti-patterns](docs/best-practices-and-anti-patterns.md) is a review sheet for the whole course
 
 ## Contributing

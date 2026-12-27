@@ -165,10 +165,10 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 
 ## 中文延伸阅读
 
-- [转型 FDE / AI Engineer 的学习计划](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer-zh/)
-- [做一个能写进简历的 LLM 项目](https://www.calm.rocks/resources/career-development/real-llm-project-zh/)
-- [RAG 系统设计](https://www.calm.rocks/resources/prepare-interview/system-design/rag-system-walkthrough-zh/)
-- [Agent 编排系统设计](https://www.calm.rocks/resources/prepare-interview/system-design/agent-orchestration-walkthrough-zh/)
+- [转型 FDE / AI Engineer 的学习计划](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer-zh/?utm_source=github&utm_medium=readme)
+- [做一个能写进简历的 LLM 项目](https://www.calm.rocks/resources/career-development/real-llm-project-zh/?utm_source=github&utm_medium=readme)
+- [RAG 系统设计](https://www.calm.rocks/resources/prepare-interview/system-design/rag-system-walkthrough-zh/?utm_source=github&utm_medium=readme)
+- [Agent 编排系统设计](https://www.calm.rocks/resources/prepare-interview/system-design/agent-orchestration-walkthrough-zh/?utm_source=github&utm_medium=readme)
 
 ## 参与贡献
 
