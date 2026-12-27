@@ -74,9 +74,24 @@ Localization, C originals (TruFor map at 0.5):
 |---|---|---|---|---|---|
 | 67 | 20% | 2% | 0.09 | 0.05 | 96% |
 
+- **Corrected on 2026-12-26, see below:** for C, the 0.44 comes from which photos are compared, and the edited area is
+  larger than the table says.
 - Below 0.5 on originals for every method: real photos score higher than fakes. A likely reason, not tested here:
   TruFor looks for breaks in camera and compression traces, and our real photos are camera JPEGs, while the fakes
   come out of a generator with no such history to break.
-- Its maps almost always touch the edited region but cover little of it (F1 0.09). The reference mask is loose:
-  the median "edited" area is 20% of the image, more than a local edit, so the edit model likely changed the whole
-  image slightly. Treat the localization numbers as rough.
+- Its maps almost always touch the edited region but cover little of it (F1 0.09). The reference mask is rough.
+
+## Corrections (2026-12-26)
+
+Two readings above were wrong. The scores and tables are unchanged; `python blending-control/published_edits.py` prints
+the numbers below.
+
+- **TruFor is at chance on C, not below it.** Against the 67 photos the edits were made from, the C AUC on originals is
+  0.51 (0.47-0.55). It's 0.29 against the other 33 real photos, which score higher (median 0.25, against 0.13), and that
+  pulls the figure for all 100 down to 0.44. TruFor still isn't an improvement by the criterion above.
+- **The edits are larger than reported.** `paste_back` gives the exact pasted area: a median of 32% of the image, not
+  20%, and more than half of it in 19 of 67. The difference between the two copies misses the parts that changed little.
+  We had put the 20% down to the edit model changing the whole image slightly, but outside the pasted area the
+  composite keeps the photo's own pixels. Against the exact mask, F1 is 0.10 and IoU 0.06.
+
+Why TruFor misses these edits is tested in [blending-control](blending-control/).
