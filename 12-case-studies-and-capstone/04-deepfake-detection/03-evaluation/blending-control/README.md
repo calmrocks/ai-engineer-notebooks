@@ -57,7 +57,7 @@ on [Hugging Face](https://huggingface.co/datasets/calmrocks/art50-deepfake-golde
 | CNNDetection (2020) | AUC 0.55 (0.51 to 0.60) |
 | a vision-language model (qwen3.8-27b) | AUC 0.58 (0.52 to 0.63) |
 | TruFor | AUC 0.44 (0.38 to 0.49); 0.51 (0.47 to 0.55) against the edits' own photos, see below |
-| SIDA-7B | first run: 59 of 60 right on its own validation images, but it called 1 of our 233 originals "tampered". AUC not computed yet, cause not known |
+| SIDA-7B | AUC 0.52 (0.47 to 0.56) against the 68 public real photos; 0.51 (0.46 to 0.55) against the edits' own photos. 59 of 60 right on its own validation images |
 
 The first four are from [results.md](../results.md), the plan for TruFor and SIDA is in
 [localization.md](../localization.md).

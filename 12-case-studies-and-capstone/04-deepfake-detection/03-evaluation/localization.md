@@ -95,3 +95,41 @@ the numbers below.
   composite keeps the photo's own pixels. Against the exact mask, F1 is 0.10 and IoU 0.06.
 
 Why TruFor misses these edits is tested in [blending-control](blending-control/).
+
+## Results: SIDA-7B (2026-12-26, thresholds unchanged)
+
+All 699 public copies scored (`scores_sida.csv`). The 38 withheld images can't be scored on Colab, so every model below
+is measured on the same 233 images: 68 real photos, 68 A, 67 C and 30 D. `python localization_report.py` prints the
+tables for all three versions.
+
+The check passed: 59 of 60 of SIDA's own validation images right, mean mask IoU 0.57 on the tampered ones it caught. So
+the model is loaded and read correctly. By the criterion above, **SIDA is not an improvement**: its C AUC on originals is
+0.52 (0.47-0.56), a range that includes 0.5. Against the 67 photos the edits were made from it's 0.51 (0.46-0.55).
+
+AUC on originals, by method:
+
+| version | model | A | C | D |
+|---|---|---|---|---|
+| original | OpenFake SwinV2 | 0.94 (0.89-0.97) | 0.55 (0.51-0.60) | 0.93 (0.87-0.97) |
+| original | slope-scope (CLIP) | 0.86 (0.81-0.91) | 0.52 (0.49-0.56) | 0.93 (0.88-0.97) |
+| original | CNNDetection (2020) | 0.51 (0.46-0.56) | 0.54 (0.51-0.58) | 0.72 (0.61-0.83) |
+| original | TruFor | 0.42 (0.34-0.49) | 0.50 (0.46-0.55) | 0.43 (0.31-0.56) |
+| original | SIDA-7B | 0.48 (0.42-0.54) | 0.52 (0.47-0.56) | 0.33 (0.22-0.45) |
+
+Share flagged on originals, each model by its own rule (SIDA: predicted class is not "real"):
+
+| version | model | false alarms | caught A | caught C | caught D |
+|---|---|---|---|---|---|
+| original | OpenFake SwinV2 | 3% (0%-7%) | 63% (51%-74%) | 4% (0%-10%) | 50% (33%-67%) |
+| original | slope-scope (CLIP) | 21% (12%-31%) | 71% (60%-81%) | 19% (10%-28%) | 87% (73%-97%) |
+| original | CNNDetection (2020) | 1% (0%-4%) | 0% (0%-0%) | 1% (0%-4%) | 0% (0%-0%) |
+| original | TruFor | 3% (0%-7%) | 1% (0%-4%) | 4% (0%-10%) | 7% (0%-17%) |
+| original | SIDA-7B | 4% (0%-10%) | 9% (3%-16%) | 7% (1%-13%) | 3% (0%-10%) |
+
+- **It doesn't find whole-image fakes either:** A 0.48, and D 0.33 (0.22-0.45), where real photos score higher than
+  the fakes.
+- **A different threshold wouldn't help on C.** An AUC at 0.5 means its scores carry no usable order there.
+- **Masks:** it called 1 of the 67 edits "tampered", so only that one has a mask, with IoU 0.08.
+- **Screenshots set it off, real or not:** it flags 22% (13%-32%) of real photos and 18% (9%-27%) of C edits.
+- Near-perfect on its own data and at chance on ours points to what it was trained on: other generators and other edits.
+  Which difference matters isn't tested here.
