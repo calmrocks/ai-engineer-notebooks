@@ -6,7 +6,7 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb)
 [![GitHub stars](https://img.shields.io/github/stars/calmrocks/ai-engineer-notebooks?style=social)](https://github.com/calmrocks/ai-engineer-notebooks)
 
-**免费的 AI Engineering 实战课程：不用 LangChain 等框架，用原生 API 从零写出 RAG、agent 和评估，再到推理服务和微调。**
+**免费的 AI Engineering 实战课程：学会把大模型应用做到上线，内容包括评估、运维、RAG 和 agent。**
 
 这是一套可以直接在 Colab 里运行的 notebook，面向想转 **AI Engineer / Forward Deployed
 Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了，这里补上大模型应用这一层。
@@ -17,8 +17,9 @@ Engineer（FDE）** 的后端和全栈工程师。你会写生产代码就够了
 
 ## 特点
 
-- **不用框架。** agent loop、RAG 和评估都先用原生 API 写一遍，再去判断要不要用 LangChain 或 LlamaIndex。
-- **评估贯穿始终。** 先衡量，再调优。
+- **评估贯穿始终。** 先学会衡量，再谈调优。
+- **讲 demo 之后的事。** 运维、安全、推理服务各有一节，[debug lab](05-agents/07-debug-lab/) 给你一个有问题的 agent 和六份 bug 报告，由你来修。
+- **先懂原理，再选框架。** 框架会变，模型越来越强，今天需要的东西以后可能就不需要了。所以检索和 agent loop 都先用原生 API 写一遍，不用 LangChain，再去判断框架值不值得用。
 - **免费运行。** 使用免费的 [Groq](https://console.groq.com/) API，不需要信用卡。LoRA 微调和自托管推理以概念为主，附可选的 Colab GPU 实操。
 - **有完整案例。** 五个端到端案例，包括线上故障排查、红队测试和会退款的 agent。
 - **接口兼容 OpenAI。** 换掉 base URL 就能用在 OpenAI 上，稍作修改也能用在 Anthropic 上。

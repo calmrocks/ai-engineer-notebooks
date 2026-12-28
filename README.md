@@ -6,12 +6,13 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb)
 [![GitHub stars](https://img.shields.io/github/stars/calmrocks/ai-engineer-notebooks?style=social)](https://github.com/calmrocks/ai-engineer-notebooks)
 
-**A free, hands-on AI Engineering course in Python notebooks. Build RAG, AI agents,
-and evals from scratch with raw LLM APIs, without LangChain or any agent framework.**
+**A free, hands-on course in taking LLM apps to production. Learn evals, operations, RAG
+and AI agents in Python notebooks.**
 
-Every notebook opens in Google Colab, and the core course runs on a free API key with
-no credit card. You write the retrieval, the agent loop, and the evals yourself, so you
-know what a framework does before you decide to use one.
+You build each part, measure whether it works, and practice what comes after the demo:
+regression tests, tracing, fallbacks, prompt-injection defenses and model serving. Every
+notebook opens in Google Colab, and the core course runs on a free API key with no credit
+card.
 
 **Start now:** [run the setup notebook](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb)
 · [quick start](#quick-start) · [pick a path by goal](#pick-a-path) · [see the roadmap](#roadmap)
@@ -21,14 +22,14 @@ and [AlphaSignal](https://alphasignal.ai/news/free-open-source-curriculum-teache
 
 ## What you'll build
 
-- **RAG from scratch:** embeddings and vector search in NumPy, BM25 hybrid search,
-  reranking, chunking, and a way to diagnose wrong answers.
-- **AI agents from scratch:** the tool-calling loop, tool design, budgets, human
-  approval, and an agent that issues refunds under a policy.
 - **Evals you can trust:** golden sets, an LLM judge checked against human labels, and
   regression tests that block a bad change.
-- **The production side:** prompt-injection defenses, tracing, retries and fallbacks,
+- **The production side:** tracing, retries and fallbacks, prompt-injection defenses,
   and the arithmetic for serving a model on GPUs.
+- **RAG you can debug:** embeddings and vector search in NumPy, BM25 hybrid search,
+  reranking, chunking, and a way to diagnose wrong answers.
+- **AI agents with limits:** the tool-calling loop, tool design, budgets, human
+  approval, and an agent that issues refunds under a policy.
 - **Five [case studies](12-case-studies-and-capstone/)** that combine these, then a
   [capstone](12-case-studies-and-capstone/CAPSTONE.md) you build and deploy yourself.
 
@@ -44,10 +45,15 @@ You don't need a machine learning background or a GPU.
 
 ## Why it's different
 
-- **No frameworks in the way.** You learn the pattern first, from raw API calls.
-  [A few notebooks do use libraries](#where-libraries-do-appear), and they say so.
 - **Evals run through the whole course.** You learn to measure in section 02, before
   there is anything to tune, and you keep measuring after that.
+- **It covers what happens after the demo.** Operations, security and serving each have
+  their own section, and the [debug lab](05-agents/07-debug-lab/) gives you a broken agent
+  and six bug reports to fix.
+- **Principles before frameworks.** Frameworks change, and as models improve you may no
+  longer need some of what they add. So you write the retrieval and the agent loop from raw
+  API calls, without LangChain, and can then judge what a framework gives you.
+  [A few notebooks do use libraries](#where-libraries-do-appear), and they say so.
 - **The API format transfers.** The notebooks use [Groq](https://console.groq.com/)
   through an OpenAI-compatible API, so the same patterns work with OpenAI and, with
   small changes, Anthropic.
